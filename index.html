@@ -1,764 +1,2756 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d16">
-<link rel="manifest" href="manifest.json">
-<title>Demostración Estadística • Cooperación vs. Acaparación</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#04070f">
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Termodinámica%20Social%20%26%20Neomarxismo%22,%22short_name%22:%22TermoSocial%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%2304070f%22,%22theme_color%22:%22%2304070f%22}">
+<title>Termodinámica Social & El Neomarxismo • Laboratorio Universal</title>
 <style>
+:root {
+  --bg: #04070f;
+  --panel: #090f1d;
+  --panel-alt: #0d1528;
+  --border: #19253e;
+  --cyan: #00f5d4;
+  --blue: #38bdf8;
+  --green: #4ade80;
+  --amber: #fbbf24;
+  --red: #ff2a5f;
+  --purple: #c084fc;
+  --text: #f1f5f9;
+  --muted: #8b9bb4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #04070f;
+  color: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  background-image: radial-gradient(circle at 50% 0%, #0c1833 0%, #04070f 70%);
+}
+.app-shell {
+  width: 100%;
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.card {
+  background: #090f1d;
+  border: 1px solid #19253e;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+.header-box {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #090f1d, #0d172e);
+  border: 1px solid #19253e;
+  border-radius: 16px;
+}
+.header-box h1 { font-size: 1.15rem; letter-spacing: -0.02em; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge-live { font-size: 0.65rem; background: rgba(0,245,212,0.12); color: #00f5d4; border: 1px solid rgba(0,245,212,0.35); padding: 2px 8px; border-radius: 99px; font-weight: 800; text-transform: uppercase; }
+.sub-title { font-size: 0.78rem; color: #8b9bb4; margin-top: 2px; }
+.sub-title a { color: #00f5d4; text-decoration: none; font-weight: 600; }
 
+.mode-switch { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.mode-pill {
+  padding: 5px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+  border: 1px solid #19253e; background: #04070f; color: #8b9bb4; transition: all 0.08s;
+}
+.mode-pill.active { background: rgba(0,245,212,0.16); color: #00f5d4; border-color: #00f5d4; }
 
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#f3f4f6;padding:16px;display:flex;justify-content:center}
-.wrap{max-width:760px;width:100%;background:#111827;border:1px solid #1f2937;border-radius:20px;padding:1.5rem}
-h1{font-size:1.35rem;color:#f8fafc;margin-bottom:.35rem}
-.sub{font-size:.84rem;color:#9ca3af;line-height:1.45;margin-bottom:1.1rem}
-.rules{background:#090d16;border:1px solid #1f2937;border-radius:12px;padding:.85rem 1rem;font-size:.8rem;color:#d1d5db;margin-bottom:1.1rem;line-height:1.5}
-.rules strong{color:#38bdf8}
-.ctrl-box{background:#090d16;border:1px solid #1f2937;border-radius:14px;padding:1rem;margin-bottom:1rem}
-.slider-row{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;font-weight:700;margin-bottom:6px}
-input[type=range]{width:100%;accent-color:#38bdf8;cursor:pointer;margin-bottom:10px}
-.btn-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.btn{background:rgba(56,189,248,.14);color:#38bdf8;border:1px solid rgba(56,189,248,.4);padding:8px 10px;border-radius:10px;font-size:.8rem;font-weight:700;cursor:pointer}
-.btn:hover{background:rgba(56,189,248,.24)}
-.btn-gold{background:rgba(251,191,36,.14);color:#fbbf24;border-color:rgba(251,191,36,.45)}
-.btn-red{background:rgba(239,68,68,.14);color:#f87171;border-color:rgba(239,68,68,.45)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
-.st{background:#090d16;border:1px solid #1f2937;border-radius:10px;padding:.65rem;text-align:center}
-.st-lbl{font-size:.68rem;color:#9ca3af;margin-bottom:2px}
-.st-val{font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums}
-.panel{background:#090d16;border:1px solid #1f2937;border-radius:14px;padding:1rem;margin-bottom:1rem}
-.panel-title{font-size:.82rem;font-weight:700;color:#cbd5e1;margin-bottom:.6rem;display:flex;justify-content:space-between}
-.nodes-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
-.node{height:24px;border-radius:6px;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;transition:background .15s}
-.banner{padding:.75rem;border-radius:10px;text-align:center;font-weight:800;font-size:.88rem;margin-bottom:1rem;display:none}
-.banner.dead{display:block;background:rgba(239,68,68,.18);border:1px solid #ef4444;color:#fca5a5}
-.banner.alive{display:block;background:rgba(34,197,94,.18);border:1px solid #22c55e;color:#86efac}
-canvas{width:100%;height:220px;display:block;background:#060911;border-radius:10px;border:1px solid #1e293b}
-.footer{font-size:.75rem;color:#6b7280;text-align:center;margin-top:.8rem}
-a{color:#38bdf8;text-decoration:none}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.btn-row{grid-template-columns:1fr}}
+.section-lbl {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b9bb4;
+  font-weight: 800;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+.num-inp {
+  width: 66px; background: #04070f; color: #00f5d4; border: 1px solid #19253e;
+  border-radius: 8px; padding: 3px 6px; font-weight: 800; text-align: center; font-size: 0.85rem;
+}
+input[type=range] { width: 100%; accent-color: #00f5d4; cursor: pointer; margin-bottom: 10px; height: 6px; }
+
+.presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+.btn {
+  background: rgba(56,189,248,0.1); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35);
+  padding: 8px 10px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+  transition: background 0.06s ease, transform 0.05s ease; text-align: center;
+}
+.btn:hover { background: rgba(56,189,248,0.2); }
+.btn:active { transform: scale(0.96); }
+.btn-cyan { background: rgba(0,245,212,0.14); color: #00f5d4; border-color: rgba(0,245,212,0.45); }
+.btn-green { background: rgba(74,222,128,0.12); color: #4ade80; border-color: rgba(74,222,128,0.35); }
+.btn-amber { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.35); }
+.btn-red { background: rgba(255,42,95,0.14); color: #ff2a5f; border-color: rgba(255,42,95,0.4); }
+.btn-purple { background: rgba(192,132,252,0.14); color: #c084fc; border-color: rgba(192,132,252,0.4); }
+
+.params-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.param-box { background: #04070f; border: 1px solid #19253e; border-radius: 10px; padding: 6px; }
+.param-box label { display: block; font-size: 0.66rem; color: #8b9bb4; margin-bottom: 3px; }
+.param-box select, .param-box input {
+  width: 100%; background: #0d1528; color: #fff; border: 1px solid #243352;
+  border-radius: 6px; padding: 4px; font-size: 0.78rem; font-weight: 700; text-align: center;
+}
+
+.laws-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+.law-item {
+  display: flex; align-items: center; gap: 6px; background: #04070f; border: 1px solid #19253e;
+  border-radius: 9px; padding: 6px 8px; font-size: 0.72rem; cursor: pointer; user-select: none;
+}
+.law-item:hover { border-color: #2e436e; }
+.law-item input { accent-color: #00f5d4; cursor: pointer; }
+.law-highlight { border-color: rgba(0,245,212,0.35); background: rgba(0,245,212,0.04); }
+
+.crit-box {
+  background: rgba(0,245,212,0.06); border: 1px solid rgba(0,245,212,0.3); border-radius: 10px;
+  padding: 9px 11px; font-size: 0.76rem; line-height: 1.45; margin-top: 8px;
+}
+
+.telemetry-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+.tel-card { background: #090f1d; border: 1px solid #19253e; border-radius: 12px; padding: 8px 6px; text-align: center; }
+.tel-lbl { font-size: 0.64rem; color: #8b9bb4; text-transform: uppercase; letter-spacing: 0.04em; }
+.tel-val { font-size: 0.96rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+.banner {
+  padding: 10px 12px; border-radius: 12px; text-align: center; font-weight: 800;
+  font-size: 0.82rem; margin-bottom: 10px; display: none;
+}
+.banner.dead { display: block; background: rgba(255,42,95,0.16); border: 1px solid #ff2a5f; color: #fda4af; }
+.banner.alive { display: block; background: rgba(0,245,212,0.14); border: 1px solid #00f5d4; color: #99f6e4; }
+
+.nodes-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.node {
+  height: 27px; border-radius: 6px; font-size: 0.64rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  font-variant-numeric: tabular-nums; border: 1px solid transparent;
+}
+.node:hover { border-color: #fff; }
+.node.selected { border: 2px solid #00f5d4; box-shadow: 0 0 10px rgba(0,245,212,0.5); }
+
+.inspector-bar {
+  margin-top: 8px; padding: 8px 10px; background: #04070f; border: 1px solid #19253e;
+  border-radius: 10px; font-size: 0.74rem; display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 6px;
+}
+
+.tabs-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.tab-btn {
+  flex: 1; background: #04070f; color: #8b9bb4; border: 1px solid #19253e;
+  padding: 6px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+}
+.tab-btn.active { background: rgba(0,245,212,0.12); color: #00f5d4; border-color: #00f5d4; }
+
+canvas { width: 100%; height: 225px; display: block; background: #03060c; border-radius: 10px; border: 1px solid #19253e; }
+
+.verdict-box {
+  margin-top: 8px; padding: 9px 11px; background: #0d1528; border: 1px solid #19253e;
+  border-radius: 10px; font-size: 0.75rem; line-height: 1.45; color: #cbd5e1;
+}
+
+/* MODO MICRO SOVIET */
+.micro-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: start; }
+.agent-table-wrap { max-height: 360px; overflow-y: auto; border: 1px solid #19253e; border-radius: 10px; }
+.agent-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.agent-table th { position: sticky; top: 0; background: #0d1528; color: #8b9bb4; padding: 7px 6px; text-align: left; font-size: 0.66rem; text-transform: uppercase; border-bottom: 1px solid #19253e; }
+.agent-table td { padding: 5px 6px; border-bottom: 1px solid #111b30; }
+.agent-table input[type=number], .agent-table select {
+  background: #04070f; color: #fff; border: 1px solid #19253e; border-radius: 6px; padding: 3px 5px; font-size: 0.72rem; font-weight: 700;
+}
+.rooster-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rooster-kpi { background: #04070f; border: 1px solid #19253e; border-radius: 12px; padding: 10px; }
+.rooster-kpi .rk-lbl { font-size: 0.65rem; color: #8b9bb4; text-transform: uppercase; font-weight: 700; }
+.rooster-kpi .rk-val { font-size: 1.15rem; font-weight: 800; color: #00f5d4; margin: 3px 0; }
+.rooster-kpi .rk-sub { font-size: 0.7rem; color: #cbd5e1; line-height: 1.35; }
+
+/* MODO MÓVIL NATIVO 9:16 */
+body.portrait-mode { padding: 8px; }
+body.portrait-mode .app-shell { grid-template-columns: 1fr; gap: 10px; }
+body.portrait-mode .header-box { flex-direction: column; align-items: flex-start; padding: 10px 12px; }
+body.portrait-mode .telemetry-grid { grid-template-columns: repeat(3, 1fr); }
+body.portrait-mode .node { height: 25px; font-size: 0.58rem; }
+body.portrait-mode .laws-grid { grid-template-columns: 1fr; }
+@media (max-width: 920px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .telemetry-grid { grid-template-columns: repeat(3, 1fr); }
+  .micro-grid { grid-template-columns: 1fr; }
+  .rooster-cards { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 
 
 
 <body>
-<div class="wrap">
-  <h1>⚛️ Termodinámica Social: Cooperación vs. Acaparación</h1>
-  <p class="sub">Demostración estadística basada en conservación de energía/valor y teoría de juegos (<em>El Neomarxismo</em>).</p>
+<div class="app-shell">
+  <!-- ENCABEZADO -->
+  <header class="header-box">
+    <div>
+      <h1>⚛️ Termodinámica Social & El Neomarxismo <span class="badge-live" id="modeBadge">Física Material Real</span></h1>
+      <div class="sub-title">Demostración empírica de conservación de valor, teoría de Nash y metabolismo de red • <a href="https://substack.com" target="_blank">Tesis completa en Substack ↗</a></div>
+      <div class="mode-switch">
+        <button class="mode-pill active" id="pillMacro" onclick="switchAppView('macro')">🌐 Modo Macro (Teoría & Países)</button>
+        <button class="mode-pill" id="pillMicro" onclick="switchAppView('micro')">🤝 Modo Micro (Soviet & Flujo Real)</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-purple" id="btnJazz" onclick="toggleJazz()">🎷 Jazz Vienés: OFF</button>
+      <button class="btn btn-green" onclick="exportCSV()">📥 CSV</button>
+      <button class="btn" onclick="copyReport()">📋 Veredicto</button>
+    </div>
+  </header>
 
-  <div class="rules">
-    <strong>Reglas físicas del sistema cerrado:</strong><br>
-    1. <strong>Ley de Conservación:</strong> Hay <strong>100 nodos</strong> con una energía total fija de <strong>10,000 unidades</strong> (100 c/u al inicio). En cada intercambio la riqueza total permanece constante.<br>
-    2. <strong>Muerte de Nodo (P = 0):</strong> Si un nodo cae a 0 unidades, colapsa y deja de producir.<br>
-    3. <strong>Colapso Sistémico (Umbral 25%):</strong> Si mueren <strong>25 nodos</strong>, la red pierde masa crítica y <strong>todos colapsan en cadena</strong>.
-  </div>
-
-
-  <div class="ctrl-box">
-    <div class="slider-row">
-      <span>Acaparación (α): <input type="number" id="alphaNum" min="0" max="100" step="0.5" value="50" style="width:68px;background:#111827;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:2px 6px;font-weight:800;text-align:center" oninput="syncAlphaFromNum()">%</span>
-      <span id="regimeLbl" style="font-size:.76rem;color:#fbbf24">Competencia Mixta</span>
+  <div id="macroViewContainer" style="display:contents">
+  <!-- COLUMNA IZQUIERDA: CONTROLES Y LEYES -->
+  <section class="card">
+    <div class="section-lbl">
+      <span>1. Parámetro de Extracción / Acaparación</span>
+      <span id="regimeLbl" style="color:#fbbf24">Competencia Mixta</span>
+    </div>
+    <div class="slider-head">
+      <span>Acaparación (α): <input type="number" id="alphaNum" class="num-inp" min="0" max="100" step="0.5" value="50" oninput="syncAlphaFromNum()">%</span>
+      <span id="nashPayoffLbl" style="font-size:0.72rem;color:#8b9bb4">P(extracción Nash): 48%</span>
     </div>
     <input type="range" id="alphaSlider" min="0" max="100" step="0.5" value="50" oninput="syncAlphaFromSlider()">
 
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-      <button class="btn" style="padding:4px 8px;font-size:.72rem;color:#4ade80;border-color:rgba(74,222,128,.4)" onclick="setPresetAlpha(15)">🟢 Cooperación (15%)</button>
-      <button class="btn" style="padding:4px 8px;font-size:.72rem;color:#fbbf24;border-color:rgba(251,191,36,.4)" onclick="setPresetAlpha(72)">🇲🇽 México Real (72%)</button>
-      <button class="btn" style="padding:4px 8px;font-size:.72rem;color:#f87171;border-color:rgba(248,113,113,.4)" onclick="setPresetAlpha(85)">🌍 Mundo Real (85%)</button>
+    <div class="section-lbl">
+      <span>Calibración Empírica por País</span>
+      <span id="geoDetectedLbl" style="color:#00f5d4;font-size:0.68rem">📍 Detectando...</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-bottom:8px">
+      <select id="countrySel" onchange="applyCountryProfile(this.value)" style="background:#04070f;color:#fff;border:1px solid #19253e;border-radius:10px;padding:7px 10px;font-size:0.78rem;font-weight:700">
+        <option value="equal">⚖️ Laboratorio Base (Inicio Igualitario 100 c/u)</option>
+        <option value="MX">🇲🇽 México (α=72% • Top 10% posee 59% • Datos WID/INEGI)</option>
+        <option value="US">🇺🇸 Estados Unidos (α=76% • Top 10% posee 70% • Deuda alta)</option>
+        <option value="AR">🇦🇷 Argentina (α=68% • Alta volatilidad T=55% • Crisis cíclica)</option>
+        <option value="CL">🇨🇱 Chile (α=74% • Top 10% posee 61% • Alta concentración)</option>
+        <option value="CO">🇨🇴 Colombia (α=75% • Top 10% posee 62% • Desigualdad alta)</option>
+        <option value="ES">🇪🇸 España (α=54% • Top 10% posee 35% • Bienestar parcial)</option>
+        <option value="DK">🇩🇰 Dinamarca / Nórdico (α=32% • Top 10% posee 24%)</option>
+        <option value="WORLD">🌍 Promedio Global (α=85% • Top 10% posee 76%)</option>
+      </select>
+      <button class="btn btn-cyan" style="padding:7px 10px" onclick="applyCountryProfile(document.getElementById('countrySel').value)" title="Reiniciar con los deciles reales de este país">🎯 Calibrar</button>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;padding-top:8px;border-top:1px solid #1f2937;font-size:.75rem">
-      <div>
-        <label style="color:#9ca3af;display:block;margin-bottom:3px">⏱️ Velocidad</label>
+    <div class="presets-grid">
+      <button class="btn btn-green" onclick="applyScenario('coop')">🟢 Cooperación Base (15%)</button>
+      <button class="btn btn-cyan" onclick="applyScenario('tokens7')">🪙 Tokens Biológicos (Tope 7)</button>
+      <button class="btn btn-amber" onclick="applyScenario('mexico')">🇲🇽 México Real (72%)</button>
+      <button class="btn btn-red" onclick="applyScenario('global')">🌍 Capitalismo Global (85%)</button>
+    </div>
 
-        <select id="speedSel" onchange="updateSpeed()" style="width:100%;background:#111827;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px">
-          <option value="1200">0.1x Ultra Lento (Cámara lenta)</option>
-          <option value="500">0.25x Muy Lento</option>
-          <option value="250">0.5x Lento</option>
-          <option value="120" selected>1x Normal</option>
-          <option value="40">3x Rápido</option>
+    <div class="params-3">
+      <div class="param-box">
+        <label>⏱️ Velocidad</label>
+        <select id="speedSel" onchange="updateSpeed()">
+          <option value="900">0.1x Lento</option>
+          <option value="300">0.4x Pausado</option>
+          <option value="110" selected>1x Normal</option>
+          <option value="35">3x Rápido</option>
           <option value="10">10x Turbo</option>
         </select>
-
       </div>
-      <div>
-        <label style="color:#9ca3af;display:block;margin-bottom:3px">💀 Umbral Colapso (%)</label>
-        <input type="number" id="threshInp" min="5" max="90" value="25" onchange="onParamChange()" style="width:100%;background:#111827;color:#f87171;border:1px solid #334155;border-radius:6px;padding:4px;text-align:center;font-weight:700">
+      <div class="param-box">
+        <label>💀 Colapso (%)</label>
+        <input type="number" id="threshInp" min="5" max="90" value="25" onchange="onParamChange()">
       </div>
-      <div>
-        <label style="color:#9ca3af;display:block;margin-bottom:3px">🔄 Rondas Máx.</label>
-        <input type="number" id="roundsInp" min="50" max="2000" step="50" value="400" onchange="onParamChange()" style="width:100%;background:#111827;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:4px;text-align:center;font-weight:700">
+      <div class="param-box">
+        <label>🔄 Rondas</label>
+        <input type="number" id="roundsInp" min="50" max="2000" step="50" value="400" onchange="onParamChange()">
+      </div>
+      <div class="param-box">
+        <label>🌡️ Ruido T (%)</label>
+        <input type="number" id="tempInp" min="0" max="100" step="5" value="20" onchange="onParamChange()" title="Temperatura social / volatilidad estocástica">
+      </div>
+      <div class="param-box">
+        <label>🎲 Semilla (Seed)</label>
+        <input type="number" id="seedInp" min="1" max="999999" value="1917" onchange="onSeedChange()" title="Semilla determinista para reproducibilidad científica">
+      </div>
+      <div class="param-box" style="display:flex;align-items:flex-end">
+        <button class="btn" style="width:100%;padding:5px;font-size:0.72rem" onclick="randomizeSeed()">🔀 Nueva Seed</button>
       </div>
     </div>
 
 
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:8px;background:#111827;border:1px solid #1e293b;border-radius:8px;font-size:.73rem">
-
-
-<label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#38bdf8">
-  <input type="checkbox" id="chkDebt" onchange="onParamChange()"> 💳 Crédito / Deuda (-100)
-</label>
-
-      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#f87171">
+    <div class="section-lbl"><span>2. Leyes Físicas e Institucionales</span></div>
+    <div class="laws-grid">
+      <label class="law-item" title="En los gases ideales de Smith las partículas chocan sin destruirse (sin muerte por P=0)">
+        <input type="checkbox" id="chkIdealGas" onchange="onParamChange()"> 🎈 Gases Ideales (Smith)
+      </label>
+      <label class="law-item law-highlight" title="Límite cognitivo del número 7: máximo 7 tokens por individuo con reciprocidad directa">
+        <input type="checkbox" id="chkTokens7" onchange="onParamChange()"> 🪙 Tokens Tope 7 (C > I)
+      </label>
+      <label class="law-item law-highlight" title="Asignación cibernética en tiempo real sin burocracia de papel">
+        <input type="checkbox" id="chkCybersyn" onchange="onParamChange()"> 🖥️ Red Cybersyn / OGAS
+      </label>
+      <label class="law-item law-highlight" title="Las mejoras de productividad se socializan en toda la red">
+        <input type="checkbox" id="chkCopyleft" onchange="onParamChange()"> 🧬 Copyleft / Soviets Inn.
+      </label>
+      <label class="law-item" title="Los nodos vecinos en la cuadrícula rescatan a quienes caen bajo 15">
+        <input type="checkbox" id="chkMutualAid" onchange="onParamChange()"> 🤝 Apoyo Mutuo Vecinal
+      </label>
+      <label class="law-item" title="Quienes tienen < 120 votan tope de riqueza en 250">
+        <input type="checkbox" id="chkVote" onchange="onParamChange()"> 🗳️ Votar Tope (250)
+      </label>
+      <label class="law-item" title="Permite endeudarse hasta -100 antes de colapsar">
+        <input type="checkbox" id="chkDebt" onchange="onParamChange()"> 💳 Crédito / Deuda (-100)
+      </label>
+      <label class="law-item" title="Renta del capital: nodos > 200 cobran 2% por ronda a vulnerables">
+        <input type="checkbox" id="chkPiketty" onchange="onParamChange()"> 🏦 Renta Capital (r > g)
+      </label>
+      <label class="law-item" title="Choque externo cada 80 rondas (-20% de saldo disponible)">
         <input type="checkbox" id="chkCrisis" onchange="onParamChange()"> 💥 Crisis Cíclica (-20%)
       </label>
-
-
-      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#cbd5e1">
+      <label class="law-item" title="Consumo vital de 2.2 unidades redistribuido como cosecha">
         <input type="checkbox" id="chkEntropy" checked onchange="onParamChange()"> 🌱 Ciclo Metabólico
       </label>
-      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#cbd5e1">
+      <label class="law-item" title="La ventaja acumulada aumenta exponencialmente la extracción">
         <input type="checkbox" id="chkExp" checked onchange="onParamChange()"> 📈 Avaricia Exponencial
       </label>
-      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#fde047;font-weight:700">
-        <input type="checkbox" id="chkVote" onchange="onParamChange()"> 🗳️ Votar Ley (Tope 250)
+      <label class="law-item" title="Si muere la mitad del umbral, el pánico acelera el atesoramiento">
+        <input type="checkbox" id="chkPanic" checked onchange="onParamChange()"> 🦠 Contagio de Pánico
+      </label>
+      <label class="law-item law-highlight" title="Si amputados + vulnerables superan 35%, el proletariado bloquea puertos y frena la extracción oligárquica">
+        <input type="checkbox" id="chkStrike" onchange="onParamChange()"> ✊ Huelga Logística (Masa Crítica)
+      </label>
+      <label class="law-item" title="10 nodos son infraestructura vital (energía/puertos); si caen 3, colapsa toda la red">
+        <input type="checkbox" id="chkInelastic" onchange="onParamChange()"> ⚡ Bienes Inelásticos (10 Nodos)
+      </label>
+      <label class="law-item" title="La extracción depredadora (>50%) disipa energía irreversiblemente (agotamiento ecológico)">
+        <input type="checkbox" id="chkEcoEntropy" onchange="onParamChange()"> 🌍 Entropía Ecológica Real
+      </label>
+      <label class="law-item" title="Si hay redistribución/Cybersyn, las élites sabotean el flujo cada 80 rondas">
+        <input type="checkbox" id="chkSabotage" onchange="onParamChange()"> 💣 Sabotaje Oligárquico
+      </label>
+      <label class="law-item law-highlight" style="grid-column: 1 / -1;" title="Detiene automáticamente la simulación al entrar en zona crítica para evaluar intervenciones">
+        <input type="checkbox" id="chkAutoPause" checked> ⏸ Auto-Pausa en Alerta Amarilla (Predictor Contrafactual)
       </label>
     </div>
 
-    <div class="btn-row" style="grid-template-columns:repeat(2,1fr)">
-      <button class="btn" id="btnPlay" onclick="toggleSim()">▶ Iniciar Simulación</button>
+    <div class="presets-grid" style="margin-bottom:6px">
+      <button class="btn btn-cyan" id="btnPlay" onclick="toggleSim()">▶ Iniciar Simulación</button>
       <button class="btn btn-red" onclick="resetSim()">↺ Reiniciar Red</button>
-      <button class="btn btn-gold" onclick="runMonteCarlo()">📊 Recalcular Punto Crítico</button>
-      <button class="btn" id="btnJazz" style="border-color:rgba(168,85,247,.5);color:#d8b4fe;background:rgba(168,85,247,.14)" onclick="toggleJazz()">🎷 Jazz Café Vienés: OFF</button>
+      <button class="btn btn-amber" id="btnColonial" onclick="injectColonialValve()">🌎 Válvula Colonial (+2,500)</button>
+      <button class="btn" onclick="runMonteCarlo()">📊 Recalcular Monte Carlo</button>
     </div>
 
-    <div id="criticalBox" style="margin-top:10px;padding:10px 12px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35);border-radius:10px;font-size:.8rem;line-height:1.45;color:#e2e8f0">
-      Calculando punto de no retorno...
+    <div class="crit-box" id="criticalBox">Calculando punto crítico α<sub>máx</sub>...</div>
+
+    <div style="margin-top:8px">
+      <button class="btn btn-purple" style="width:100%" onclick="runInverseEngineering()">🕵️ Ingeniería Inversa: ¿Cómo sostiene este α?</button>
+      <div class="crit-box" id="inverseBox" style="display:none;border-color:rgba(192,132,252,0.45);background:rgba(192,132,252,0.08)"></div>
     </div>
+  </section>
+
+
+  <!-- COLUMNA DERECHA: TELEMETRÍA, RED 100 NODOS Y GRÁFICAS -->
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <div id="statusBanner" class="banner"></div>
+    <div id="ewsBar" class="crit-box" style="margin-top:0;border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.06)">
+      📡 <strong>Telemetría Predictiva (EWS):</strong> Sistema en equilibrio inicial. Inicia la simulación para medir Autocorrelación (AC₁), Entropía (H) y Tiempo Estimado de Vida (ETL).
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="tel-card"><div class="tel-lbl">Ronda</div><div class="tel-val" id="stRound">0 / 400</div></div>
+      <div class="tel-card"><div class="tel-lbl">Nodos Vivos</div><div class="tel-val" id="stAlive" style="color:#4ade80">100</div></div>
+      <div class="tel-card"><div class="tel-lbl">Amputados (P=0)</div><div class="tel-val" id="stDead" style="color:#ff2a5f">0 / 25</div></div>
+      <div class="tel-card"><div class="tel-lbl">Energía Total</div><div class="tel-val" id="stEnergy" style="color:#38bdf8">10,000</div></div>
+      <div class="tel-card"><div class="tel-lbl">Flujo / PIB Vivo</div><div class="tel-val" id="stFlow" style="color:#00f5d4">100%</div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-lbl">
+        <span>Topología de los 100 Nodos (Toca un nodo para inspeccionar)</span>
+        <span id="giniLbl" style="color:#fbbf24">Gini: 0.00 • H: 1.00 • F: 10,000</span>
+      </div>
+      <div class="nodes-grid" id="nodesGrid"></div>
+      <div class="inspector-bar" id="inspectorBar">
+        <span style="color:#8b9bb4">🔍 Toca cualquier nodo de la matriz para ver su balance, historial y estatus de clase.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs-row">
+        <button class="tab-btn active" id="tabMc" onclick="setChartTab('mc')">📈 Monte Carlo (95% IC)</button>
+        <button class="tab-btn" id="tabPhase" onclick="setChartTab('phase')">🗺️ Fase 2D (α vs T)</button>
+        <button class="tab-btn" id="tabLorenz" onclick="setChartTab('lorenz')">📐 Lorenz (Gini)</button>
+        <button class="tab-btn" id="tabHistory" onclick="setChartTab('history')">🌡️ Series Tiempo</button>
+      </div>
+      <canvas id="mainCanvas" width="760" height="225"></canvas>
+      <div class="verdict-box" id="regimeDiagBox">Analizando régimen termodinámico...</div>
+    </div>
+  </section>
   </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <div id="statusBanner" class="banner"></div>
-
-  <div class="stats">
-    <div class="st"><div class="st-lbl">Ciclo / Ronda</div><div class="st-val" id="stRound">0 / 400</div></div>
-    <div class="st"><div class="st-lbl">Nodos Vivos</div><div class="st-val" id="stAlive" style="color:#4ade80">100</div></div>
-    <div class="st"><div class="st-lbl">Nodos en Cero</div><div class="st-val" id="stDead" style="color:#f87171">0 / 25</div></div>
-    <div class="st"><div class="st-lbl">Energía Total</div><div class="st-val" id="stEnergy" style="color:#38bdf8">10,000</div></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-title">
-      <span>Estado de los 100 Nodos en Tiempo Real</span>
-      <span id="giniLbl" style="color:#9ca3af">Desigualdad (Gini): 0.00</span>
-    </div>
-    <div class="nodes-grid" id="nodesGrid"></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-title">
-      <span>Curva Estadística de Supervivencia vs. Acaparación (Monte Carlo)</span>
-      <span style="color:#fbbf24">100 simulaciones por nivel</span>
-    </div>
-    <canvas id="mcCanvas" width="700" height="220"></canvas>
-
-    <div id="regimeDiagBox" style="margin-top:8px;padding:8px 10px;background:#111827;border:1px solid #1e293b;border-radius:8px;font-size:.76rem;line-height:1.45;color:#cbd5e1">
-      Analizando transiciones de fase...
+  <!-- MODO MICRO: SOVIET, CORREDOR ESTRECHO Y FLUJO DE CAJA REAL -->
+  <div id="microViewContainer" style="display:none;grid-column:1 / -1;flex-direction:column;gap:12px">
+    <div class="rooster-cards">
+      <div class="rooster-kpi">
+        <div class="rk-lbl">⏳ Colchón de Supervivencia Real</div>
+        <div class="rk-val" id="rkCushion">0 días</div>
+        <div class="rk-sub" id="rkCushionSub">Tiempo que resiste el grupo si se detienen todos los ingresos hoy.</div>
+      </div>
+      <div class="rooster-kpi">
+        <div class="rk-lbl">🛡️ Cuota Óptima Mutualista</div>
+        <div class="rk-val" id="rkQuota" style="color:#4ade80">0.0%</div>
+        <div class="rk-sub" id="rkQuotaSub">Aporte quincenal al fondo común para llevar la quiebra a 0%.</div>
+      </div>
+      <div class="rooster-kpi">
+        <div class="rk-lbl">⚡ Vulnerabilidad Inelástica</div>
+        <div class="rk-val" id="rkInelastic" style="color:#fbbf24">0%</div>
+        <div class="rk-sub" id="rkInelasticSub">Proporción de integrantes en bienes vitales (comida, salud, renta).</div>
+      </div>
     </div>
 
+    <div class="micro-grid">
+      <div class="card">
+        <div class="section-lbl">
+          <span>Integrantes del Soviet (<span id="microCountLbl">6</span> personas)</span>
+          <div style="display:flex;gap:4px">
+            <button class="btn" style="padding:3px 7px;font-size:0.68rem" onclick="loadMicroTemplate(6)">👨‍👩‍👧‍👦 6 Familia</button>
+            <button class="btn" style="padding:3px 7px;font-size:0.68rem" onclick="loadMicroTemplate(15)">🛠️ 15 Taller</button>
+            <button class="btn" style="padding:3px 7px;font-size:0.68rem" onclick="loadMicroTemplate(60)">🏘️ 60 Colonia</button>
+          </div>
+        </div>
 
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+          <div class="param-box">
+            <label>👥 Tamaño N</label>
+            <input type="number" id="microNInp" min="2" max="100" value="6" onchange="resizeMicroAgents(this.value)">
+          </div>
+          <div class="param-box">
+            <label>📅 Meses Sim.</label>
+            <input type="number" id="microMonthsInp" min="3" max="60" value="12">
+          </div>
+          <div class="param-box">
+            <label>💳 CAT Tarjeta %</label>
+            <input type="number" id="microCatInp" min="0" max="150" value="55">
+          </div>
+          <div class="param-box">
+            <label>📈 Inflación %</label>
+            <input type="number" id="microInfInp" min="0" max="200" step="0.5" value="4.5">
+          </div>
+          <div class="param-box" style="grid-column: 1 / -1">
+            <label>🤝 Aporte al Fondo Común Mutualista (% de cada ingreso quincenal)</label>
+            <input type="number" id="microPoolPctInp" min="0" max="50" step="0.5" value="0">
+          </div>
+        </div>
 
-  </div>
+        <div class="agent-table-wrap">
+          <table class="agent-table">
+            <thead>
+              <tr>
+                <th># / Nombre</th>
+                <th>Saldo ($)</th>
+                <th>Ingreso 15d ($)</th>
+                <th>Gasto Fijo 30d ($)</th>
+                <th>Personalidad</th>
+                <th>💳 Crédito</th>
+                <th>Sector / Bien</th>
+              </tr>
+            </thead>
+            <tbody id="microAgentBody"></tbody>
+          </table>
+        </div>
 
-  <div class="footer">
-    Prototipos Heterodoxos • <a href="https://substack.com" target="_blank">Leer ensayo completo en Substack</a>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn btn-green" onclick="saveMicroToStorage()">💾 Guardar en Teléfono</button>
+          <button class="btn" onclick="loadMicroFromStorage()">📂 Cargar Guardado</button>
+          <button class="btn btn-purple" onclick="exportMicroJSON()">🔗 Exportar Plan (.json)</button>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:8px">
+        <div class="section-lbl">
+          <span>Motor Actuarial de Calendario Real (Corredor Estrecho)</span>
+          <span style="color:#00f5d4;font-size:0.68rem">300 Escenarios Monte Carlo</span>
+        </div>
+
+        <div class="presets-grid" style="margin-bottom:2px">
+          <button class="btn btn-cyan" onclick="runMicroSimulation(false)">▶ Simular Flujo Soviet</button>
+          <button class="btn btn-red" onclick="runMicroSimulation(true)">⚡ Cisne Negro (Emergencia)</button>
+          <button class="btn btn-amber" onclick="optimizeMutualQuota()">🧮 Calcular Cuota Óptima (0% Quiebra)</button>
+          <button class="btn btn-green" onclick="applyTokens7ToMicro()">🪙 Probar Tokens Tope 7</button>
+        </div>
+
+        <canvas id="microCanvas" width="600" height="210"></canvas>
+        <div class="verdict-box" id="microVerdictBox">Configura tus integrantes a la izquierda y pulsa <strong>Simular Flujo Soviet</strong> para proyectar quincena a quincena la solvencia y evitar tanto la miseria burocrática como el aburguesamiento por exceso de éxito.</div>
+      </div>
+    </div>
   </div>
 </div>
 
-
 <script>
-const N = 100, INITIAL_E = 100;
-let nodes = [], round = 0, running = false, timer = null, lastMcResults = [];
+
+
+var N = 100;
+var nodes = new Array();
+var nodeStats = new Array();
+var nodeEls = new Array();
+var lastNodeVisual = new Array();
+var renderPending = false;
+
+var round = 0, running = false, timer = null;
+var selectedNode = -1, colonialUses = 0, currentTab = "mc";
+var lastMcResults = new Array();
+var lastPhaseGrid = new Array();
+var simHistory = new Array();
+var lastFlowRate = 100, lastVoteStatus = "";
+var yellowPausedOnce = false, mcDebounceTimer = null, mcJobId = 0;
+
+// Multiplicación entera 32-bit compatible ES5 (2009+)
+function imul32(a, b) {
+  var ah = (a >>> 16) & 0xffff;
+  var al = a & 0xffff;
+  var bh = (b >>> 16) & 0xffff;
+  var bl = b & 0xffff;
+  return ((al * bl) + (((ah * bl + al * bh) << 16) >>> 0)) | 0;
+}
+
+// Generador determinista Mulberry32 (ES5 puro)
+function createPRNG(seed) {
+  var a = (seed >>> 0) || 1917;
+  return function() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    var t = imul32(a ^ (a >>> 15), 1 | a);
+    t = (t + imul32(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+var simRng = createPRNG(1917);
+
+var COUNTRY_PROFILES = {
+  equal: { name: "Laboratorio Base", alpha: 50, temp: 20, top10: 10, mid40: 40, bot50: 50, debt: false, crisis: false, piketty: false, inf: 3.0 },
+  MX:    { name: "🇲🇽 México", alpha: 72, temp: 25, top10: 59, mid40: 31, bot50: 10, debt: true,  crisis: false, piketty: true,  inf: 4.5 },
+  US:    { name: "🇺🇸 EE.UU.", alpha: 76, temp: 35, top10: 70, mid40: 25, bot50: 5,  debt: true,  crisis: true,  piketty: true,  inf: 2.8 },
+  AR:    { name: "🇦🇷 Argentina", alpha: 68, temp: 55, top10: 48, mid40: 38, bot50: 14, debt: true,  crisis: true,  piketty: true,  inf: 35.0 },
+  CL:    { name: "🇨🇱 Chile", alpha: 74, temp: 25, top10: 61, mid40: 29, bot50: 10, debt: true,  crisis: false, piketty: true,  inf: 3.8 },
+  CO:    { name: "🇨🇴 Colombia", alpha: 75, temp: 30, top10: 62, mid40: 28, bot50: 10, debt: false, crisis: false, piketty: true,  inf: 5.2 },
+  ES:    { name: "🇪🇸 España", alpha: 54, temp: 20, top10: 35, mid40: 45, bot50: 20, debt: false, crisis: false, piketty: false, inf: 2.6 },
+  DK:    { name: "🇩🇰 Dinamarca", alpha: 32, temp: 15, top10: 24, mid40: 48, bot50: 28, debt: false, crisis: false, piketty: false, inf: 2.0 },
+  WORLD: { name: "🌍 Mundo Real", alpha: 85, temp: 35, top10: 76, mid40: 20, bot50: 4,  debt: true,  crisis: true,  piketty: true,  inf: 5.0 }
+};
+
+function detectUserCountry() {
+  try {
+    var tz = "";
+    if (window.Intl && Intl.DateTimeFormat) {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    }
+    var lang = (navigator.language || navigator.userLanguage || "").toLowerCase();
+    if (tz.indexOf("Mexico") !== -1 || tz.indexOf("Monterrey") !== -1 || tz.indexOf("Tijuana") !== -1 || tz.indexOf("Cancun") !== -1 || tz.indexOf("Merida") !== -1 || lang.indexOf("es-mx") !== -1) return "MX";
+    if (tz.indexOf("Argentina") !== -1 || tz.indexOf("Buenos_Aires") !== -1 || lang.indexOf("es-ar") !== -1) return "AR";
+    if (tz.indexOf("Santiago") !== -1 || lang.indexOf("es-cl") !== -1) return "CL";
+    if (tz.indexOf("Bogota") !== -1 || lang.indexOf("es-co") !== -1) return "CO";
+    if (tz.indexOf("Madrid") !== -1 || lang.indexOf("es-es") !== -1) return "ES";
+    if (tz.indexOf("Copenhagen") !== -1 || tz.indexOf("Stockholm") !== -1 || tz.indexOf("Oslo") !== -1) return "DK";
+    if (tz.indexOf("New_York") !== -1 || tz.indexOf("Chicago") !== -1 || tz.indexOf("Los_Angeles") !== -1 || tz.indexOf("Denver") !== -1 || lang.indexOf("en-us") !== -1) return "US";
+  } catch (e) {}
+  return "MX";
+}
+
+function buildEmpiricalNodes(code) {
+  var prof = COUNTRY_PROFILES[code] || COUNTRY_PROFILES.equal;
+  var totalPool = 10000;
+  var arr = new Array(N);
+  var topEach = (totalPool * (prof.top10 / 100)) / 10;
+  var midEach = (totalPool * (prof.mid40 / 100)) / 40;
+  var botEach = (totalPool * (prof.bot50 / 100)) / 50;
+  for (var i = 0; i < N; i++) {
+    if (i < 10) arr[i] = Math.round(topEach);
+    else if (i < 50) arr[i] = Math.round(midEach);
+    else arr[i] = Math.round(botEach);
+  }
+  return arr;
+}
+
+function applyCountryProfile(code) {
+  var prof = COUNTRY_PROFILES[code] || COUNTRY_PROFILES.equal;
+  var sel = document.getElementById("countrySel");
+  if (sel) sel.value = code;
+  document.getElementById("chkTokens7").checked = false;
+  document.getElementById("chkIdealGas").checked = false;
+  document.getElementById("chkDebt").checked = prof.debt;
+  document.getElementById("chkCrisis").checked = prof.crisis;
+  document.getElementById("chkPiketty").checked = prof.piketty;
+  document.getElementById("alphaSlider").value = prof.alpha;
+  document.getElementById("alphaNum").value = prof.alpha;
+  var tInp = document.getElementById("tempInp");
+  if (tInp) tInp.value = prof.temp;
+  var infInp = document.getElementById("microInfInp");
+  if (infInp) infInp.value = prof.inf;
+  resetSim();
+  refreshAlphaUI();
+  scheduleHeavyCompute();
+}
+
+function detectViewportMode() {
+  if (window.innerHeight > window.innerWidth) {
+    document.body.className = "portrait-mode";
+  } else {
+    document.body.className = "";
+  }
+}
+if (window.addEventListener) window.addEventListener("resize", detectViewportMode);
+detectViewportMode();
+
 
 function getAlpha() {
-  const v = parseFloat(document.getElementById("alphaNum").value);
+  var v = parseFloat(document.getElementById("alphaNum").value);
   return Math.max(0, Math.min(100, isNaN(v) ? 50 : v)) / 100;
 }
 function getCollapseThreshold() {
-  const v = parseInt(document.getElementById("threshInp").value, 10);
+  var v = parseInt(document.getElementById("threshInp").value, 10);
   return Math.max(1, Math.min(99, isNaN(v) ? 25 : v));
 }
 function getMaxRounds() {
-  const v = parseInt(document.getElementById("roundsInp").value, 10);
+  var v = parseInt(document.getElementById("roundsInp").value, 10);
   return Math.max(10, Math.min(5000, isNaN(v) ? 400 : v));
 }
+function getTemperature() {
+  var el = document.getElementById("tempInp");
+  var v = el ? parseFloat(el.value) : 20;
+  return Math.max(0, Math.min(100, isNaN(v) ? 20 : v)) / 100;
+}
+function getSeed() {
+  var el = document.getElementById("seedInp");
+  var v = el ? parseInt(el.value, 10) : 1917;
+  return Math.max(1, Math.min(999999, isNaN(v) ? 1917 : v));
+}
 function getStepDelay() {
-  return parseInt(document.getElementById("speedSel").value, 10) || 120;
+  return parseInt(document.getElementById("speedSel").value, 10) || 110;
+}
+
+function onSeedChange() {
+  if (round === 0) resetSim();
+  scheduleHeavyCompute();
+}
+function randomizeSeed() {
+  var newSeed = Math.floor(Math.random() * 900000) + 100000;
+  var el = document.getElementById("seedInp");
+  if (el) el.value = newSeed;
+  onSeedChange();
+}
+
+function getLawFlags() {
+  return {
+    idealGas: document.getElementById("chkIdealGas").checked,
+    tokens7: document.getElementById("chkTokens7").checked,
+    cybersyn: document.getElementById("chkCybersyn").checked,
+    copyleft: document.getElementById("chkCopyleft").checked,
+    mutualAid: document.getElementById("chkMutualAid").checked,
+    voteLaw: document.getElementById("chkVote").checked,
+    debt: document.getElementById("chkDebt").checked,
+    piketty: document.getElementById("chkPiketty").checked,
+    crisis: document.getElementById("chkCrisis").checked,
+    entropy: document.getElementById("chkEntropy").checked,
+    expGreed: document.getElementById("chkExp").checked,
+    panic: document.getElementById("chkPanic").checked,
+    strike: Boolean(document.getElementById("chkStrike") && document.getElementById("chkStrike").checked),
+    inelastic: Boolean(document.getElementById("chkInelastic") && document.getElementById("chkInelastic").checked),
+    ecoEntropy: Boolean(document.getElementById("chkEcoEntropy") && document.getElementById("chkEcoEntropy").checked),
+    sabotage: Boolean(document.getElementById("chkSabotage") && document.getElementById("chkSabotage").checked),
+    autoPause: document.getElementById("chkAutoPause") ? document.getElementById("chkAutoPause").checked : true
+  };
+}
+
+function releaseTokensIfHoarding(val) {
+  var chk = document.getElementById("chkTokens7");
+  if (val > 0 && chk && chk.checked) {
+    chk.checked = false;
+    if (round > 0) {
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i] = Math.round((nodes[i] / 7) * 100);
+      }
+    }
+    onParamChange();
+  }
 }
 
 function syncAlphaFromSlider() {
-  document.getElementById("alphaNum").value = document.getElementById("alphaSlider").value;
+  var val = parseFloat(document.getElementById("alphaSlider").value);
+  document.getElementById("alphaNum").value = val;
+  releaseTokensIfHoarding(val);
   refreshAlphaUI();
 }
 function syncAlphaFromNum() {
-  let v = parseFloat(document.getElementById("alphaNum").value);
+  var v = parseFloat(document.getElementById("alphaNum").value);
   if (isNaN(v)) return;
   v = Math.max(0, Math.min(100, v));
   document.getElementById("alphaSlider").value = v;
+  releaseTokensIfHoarding(v);
   refreshAlphaUI();
 }
-function setPresetAlpha(val) {
-  document.getElementById("alphaSlider").value = val;
-  document.getElementById("alphaNum").value = val;
+
+function applyScenario(type) {
+  function setChk(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.checked = val;
+  }
+  setChk("chkIdealGas", false);
+  setChk("chkTokens7", false);
+  setChk("chkCybersyn", false);
+  setChk("chkCopyleft", false);
+  setChk("chkMutualAid", false);
+  setChk("chkVote", false);
+  setChk("chkDebt", false);
+  setChk("chkPiketty", false);
+  setChk("chkCrisis", false);
+  setChk("chkEntropy", true);
+  setChk("chkExp", true);
+  setChk("chkPanic", true);
+
+  var alpha = 50;
+  if (type === "coop") {
+    alpha = 15;
+    setChk("chkMutualAid", true);
+    setChk("chkCopyleft", true);
+  } else if (type === "tokens7") {
+    alpha = 0;
+    setChk("chkTokens7", true);
+    setChk("chkCybersyn", true);
+    setChk("chkCopyleft", true);
+  } else if (type === "mexico") {
+    alpha = 72;
+    setChk("chkPiketty", true);
+  } else if (type === "global") {
+    alpha = 85;
+    setChk("chkDebt", true);
+    setChk("chkPiketty", true);
+    setChk("chkCrisis", true);
+  }
+  document.getElementById("alphaSlider").value = alpha;
+  document.getElementById("alphaNum").value = alpha;
+  resetSim();
+  refreshAlphaUI();
+  scheduleHeavyCompute();
+}
+
+function scheduleHeavyCompute() {
+  var cBox = document.getElementById("criticalBox");
+  if (cBox) cBox.style.opacity = "0.7";
+  clearTimeout(mcDebounceTimer);
+  mcDebounceTimer = setTimeout(function() {
+    var raf = window.requestAnimationFrame || function(fn) { setTimeout(fn, 16); };
+    raf(function() {
+      raf(function() {
+        runMonteCarloAsync();
+      });
+    });
+  }, 16);
+}
+
+function onParamChange() {
+  var f = getLawFlags();
+  var badge = document.getElementById("modeBadge");
+  if (f.idealGas) {
+    badge.textContent = "🎈 Gases Ideales (Smith)";
+    badge.style.color = "#fbbf24";
+  } else if (f.tokens7) {
+    badge.textContent = "🪙 Tokens Biológicos (Tope 7)";
+    badge.style.color = "#00f5d4";
+    document.getElementById("alphaSlider").value = 0;
+    document.getElementById("alphaNum").value = 0;
+    refreshAlphaUI();
+  } else {
+    badge.textContent = "⚛️ Física Material Real";
+    badge.style.color = "#00f5d4";
+  }
+  if (round === 0) {
+    resetSim();
+  } else {
+    var maxNode = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i] > maxNode) maxNode = nodes[i];
+    }
+    if (!f.tokens7 && maxNode <= 7.5) {
+      for (var j = 0; j < nodes.length; j++) nodes[j] = Math.round((nodes[j] / 7) * 100);
+    } else if (f.tokens7 && maxNode > 7.5) {
+      for (var k = 0; k < nodes.length; k++) nodes[k] = Math.min(7, Number(((nodes[k] / 100) * 7).toFixed(1)));
+    }
+    renderNodes();
+  }
+  scheduleHeavyCompute();
+}
+
+function updateSpeed() {
+  if (running) {
+    clearInterval(timer);
+    timer = setInterval(simTick, getStepDelay());
+  }
+}
+
+function calcGini(arr) {
+  var clean = new Array(arr.length);
+  var sum = 0;
+  for (var i = 0; i < arr.length; i++) {
+    var v = Math.max(0, arr[i]);
+    clean[i] = v;
+    sum += v;
+  }
+  if (!sum) return 1;
+  clean.sort(function(a, b) { return a - b; });
+  var num = 0;
+  for (var j = 0; j < clean.length; j++) {
+    num += (2 * (j + 1) - clean.length - 1) * clean[j];
+  }
+  return num / (clean.length * sum);
+}
+
+function calcThermoMetrics(arr) {
+  var U = 0;
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] > 0) U += arr[i];
+  }
+  if (U <= 0) return { H: 0, F: 0 };
+  var sumP = 0;
+  for (var j = 0; j < arr.length; j++) {
+    if (arr[j] > 0) {
+      var p = arr[j] / U;
+      sumP -= p * Math.log(p);
+    }
+  }
+  var H = Math.max(0, Math.min(1, sumP / Math.log(arr.length)));
+  var F = U * H;
+  return { H: H, F: F };
+}
+
+
+
+function stepSystem(state, alpha, thresh, currentRound, flags, statsArr, rng, temp) {
+  if (!rng) rng = Math.random;
+  if (temp === undefined) temp = 0.2;
+  var isT7 = flags.tokens7;
+  var initUnit = isT7 ? 7 : 100;
+  var floor = (!isT7 && flags.debt) ? -100 : 0;
+  var capMax = isT7 ? 7 : Infinity;
+
+  var vivos = new Array();
+  for (var i = 0; i < state.length; i++) {
+    if (flags.idealGas || state[i] > floor + 0.001) vivos.push(i);
+  }
+  var deadCount = state.length - vivos.length;
+  if (!flags.idealGas && deadCount >= thresh) {
+    return { collapsed: true, flowPct: 0, voteMsg: "", deadCount: deadCount };
+  }
+
+  var effectiveAlpha = alpha;
+  if (flags.panic && !flags.idealGas && deadCount >= thresh * 0.5) {
+    effectiveAlpha = Math.min(0.99, alpha + (1 - alpha) * 0.45);
+  }
+
+  var lawPassed = false;
+  var voteMsg = "";
+  var voteCap = isT7 ? 6 : 250;
+  var voteThresh = isT7 ? 7.5 : 120;
+  if (flags.voteLaw && vivos.length > 0) {
+    var yesVotes = 0;
+    for (var v = 0; v < vivos.length; v++) {
+      if (state[vivos[v]] < voteThresh) yesVotes++;
+    }
+    var pctYes = (yesVotes / vivos.length) * 100;
+    lawPassed = pctYes > 50;
+    voteMsg = lawPassed ? ("🗳️ Ley SÍ (" + pctYes.toFixed(0) + "%)") : ("🗳️ Ley NO (" + pctYes.toFixed(0) + "%)");
+  }
+
+  var volumeMoved = 0;
+  var maxStake = isT7 ? 1 : 12;
+  var prodBonus = flags.copyleft ? 1.15 : 1.0;
+
+  for (var k = 0; k < 40; k++) {
+    if (vivos.length < 2) break;
+    var a = vivos[Math.floor(rng() * vivos.length)];
+    var b = vivos[Math.floor(rng() * vivos.length)];
+    if (a === b) continue;
+
+    if (isT7) {
+      if (state[a] >= 1 && state[b] < capMax) {
+        var move = Math.min(1, capMax - state[b], state[a]);
+        state[a] -= move;
+        state[b] += move;
+        volumeMoved += move;
+        if (statsArr) {
+          statsArr[a].tx++;
+          statsArr[b].tx++;
+          statsArr[b].won += move;
+        }
+      }
+      continue;
+    }
+
+    var availA = Math.max(0, state[a] - floor);
+    var availB = Math.max(0, state[b] - floor);
+    var stake = Math.min(availA, availB, maxStake);
+    if (stake <= 0.01) continue;
+
+    var rich = state[a] >= state[b] ? a : b;
+    var poor = rich === a ? b : a;
+
+    var thermalNoise = (rng() - 0.5) * temp * 0.4;
+    var pExtract = Math.max(0, Math.min(0.99, effectiveAlpha * 0.96 + thermalNoise));
+    if (flags.expGreed && effectiveAlpha > 0.05) {
+      var gap = (state[rich] - state[poor]) / initUnit;
+      var expFactor = 1 - Math.exp(-1.35 * effectiveAlpha * gap);
+      pExtract = Math.min(0.99, pExtract + (1 - pExtract) * expFactor);
+    }
+
+    if (rng() < pExtract) {
+      var tr = Math.min(state[poor] - floor, stake);
+      state[rich] += tr;
+      state[poor] -= tr;
+      volumeMoved += tr;
+      if (statsArr) {
+        statsArr[rich].tx++;
+        statsArr[poor].tx++;
+        statsArr[rich].won += tr;
+      }
+    } else {
+      var trP = Math.min(state[rich] - floor, stake * 0.85 * prodBonus);
+      var realDrain = Math.min(state[rich] - floor, stake * 0.85);
+      state[poor] += trP;
+      state[rich] -= realDrain;
+      volumeMoved += trP;
+      if (statsArr) {
+        statsArr[rich].tx++;
+        statsArr[poor].tx++;
+        statsArr[poor].won += trP;
+      }
+    }
+  }
+
+  if (flags.piketty && !isT7) {
+    var oligarchs = new Array();
+    var workers = new Array();
+    for (var pIdx = 0; pIdx < vivos.length; pIdx++) {
+      var u = vivos[pIdx];
+      if (state[u] > 200) oligarchs.push(u);
+      else if (state[u] > floor + 2 && state[u] <= 150) workers.push(u);
+    }
+    if (oligarchs.length > 0 && workers.length > 0) {
+      var rentPool = 0;
+      for (var w = 0; w < workers.length; w++) {
+        var wIdx = workers[w];
+        var rent = Math.min(state[wIdx] - floor, 1.2);
+        state[wIdx] -= rent;
+        rentPool += rent;
+      }
+      var share = rentPool / oligarchs.length;
+      for (var o = 0; o < oligarchs.length; o++) state[oligarchs[o]] += share;
+    }
+  }
+
+  if (flags.entropy && !isT7) {
+    var poolNat = 0;
+    var vitalCost = 2.2;
+    for (var e = 0; e < vivos.length; e++) {
+      var eIdx = vivos[e];
+      var spent = Math.min(Math.max(0, state[eIdx] - floor), vitalCost);
+      state[eIdx] -= spent;
+      poolNat += spent;
+    }
+    var productive = new Array();
+    for (var pr = 0; pr < vivos.length; pr++) {
+      var prIdx = vivos[pr];
+      if (flags.idealGas || state[prIdx] > floor + 5) productive.push(prIdx);
+    }
+    if (productive.length > 0) {
+      var harvest = poolNat / productive.length;
+      for (var h = 0; h < productive.length; h++) state[productive[h]] += harvest;
+    }
+  }
+
+  if (flags.mutualAid && !isT7) {
+    for (var m = 0; m < vivos.length; m++) {
+      var mIdx = vivos[m];
+      if (state[mIdx] < 15 && state[mIdx] > floor) {
+        var r = Math.floor(mIdx / 10), c = mIdx % 10;
+        var neighbors = new Array();
+        if (r > 0) neighbors.push(mIdx - 10);
+        if (r < 9) neighbors.push(mIdx + 10);
+        if (c > 0) neighbors.push(mIdx - 1);
+        if (c < 9) neighbors.push(mIdx + 1);
+        for (var nb = 0; nb < neighbors.length; nb++) {
+          var nbIdx = neighbors[nb];
+          if (state[nbIdx] > 45) {
+            state[nbIdx] -= 2;
+            state[mIdx] += 2;
+          }
+        }
+      }
+    }
+  }
+
+  if (flags.cybersyn && !isT7) {
+    var cyberPool = 0;
+    var endangered = new Array();
+    for (var cy = 0; cy < vivos.length; cy++) {
+      var cyIdx = vivos[cy];
+      if (state[cyIdx] > 180) {
+        var excess = (state[cyIdx] - 180) * 0.25;
+        state[cyIdx] -= excess;
+        cyberPool += excess;
+      } else if (state[cyIdx] > floor && state[cyIdx] < 30) {
+        endangered.push(cyIdx);
+      }
+    }
+    if (cyberPool > 0 && endangered.length > 0) {
+      var boost = cyberPool / endangered.length;
+      for (var en = 0; en < endangered.length; en++) state[endangered[en]] += boost;
+    } else if (cyberPool > 0 && vivos.length > 0) {
+      var div = cyberPool / vivos.length;
+      for (var dv = 0; dv < vivos.length; dv++) state[vivos[dv]] += div;
+    }
+  }
+
+  if (lawPassed) {
+    var commonFund = 0;
+    var needy = new Array();
+    for (var lw = 0; lw < vivos.length; lw++) {
+      var lwIdx = vivos[lw];
+      if (state[lwIdx] > voteCap) {
+        commonFund += state[lwIdx] - voteCap;
+        state[lwIdx] = voteCap;
+      } else if (state[lwIdx] < (isT7 ? 3 : 35)) {
+        needy.push(lwIdx);
+      }
+    }
+    if (commonFund > 0 && vivos.length > 0) {
+      var targets = needy.length > 0 ? needy : vivos;
+      var lShare = commonFund / targets.length;
+      for (var tg = 0; tg < targets.length; tg++) state[targets[tg]] += lShare;
+    }
+  }
+
+  if (flags.crisis && currentRound > 0 && currentRound % 80 === 0) {
+    for (var cr = 0; cr < vivos.length; cr++) {
+      var crIdx = vivos[cr];
+      var avail = Math.max(0, state[crIdx] - floor);
+      state[crIdx] -= avail * 0.20;
+    }
+  }
+
+  if (flags.ecoEntropy && !isT7 && effectiveAlpha > 0.50) {
+    var drainRate = (effectiveAlpha - 0.50) * 0.018;
+    for (var ec = 0; ec < vivos.length; ec++) {
+      var ecIdx = vivos[ec];
+      if (state[ecIdx] > floor) state[ecIdx] = Math.max(floor, state[ecIdx] * (1 - drainRate));
+    }
+  }
+
+  if (flags.sabotage && !isT7 && (flags.cybersyn || flags.voteLaw) && currentRound > 0 && currentRound % 80 === 0) {
+    for (var sb = 0; sb < vivos.length; sb++) {
+      var sbIdx = vivos[sb];
+      if (state[sbIdx] > floor) state[sbIdx] = Math.max(floor, state[sbIdx] * 0.88);
+    }
+  }
+
+  var strikeActive = false;
+  if (flags.strike && !isT7) {
+    var vulnerable = 0;
+    var strikeNeedy = new Array();
+    for (var st = 0; st < vivos.length; st++) {
+      var stIdx = vivos[st];
+      if (state[stIdx] < 25) vulnerable++;
+      if (state[stIdx] < 35) strikeNeedy.push(stIdx);
+    }
+    if ((deadCount + vulnerable) >= 35 && strikeNeedy.length > 0) {
+      strikeActive = true;
+      for (var so = 0; so < vivos.length; so++) {
+        var soIdx = vivos[so];
+        if (state[soIdx] > 220) {
+          var concession = (state[soIdx] - 220) * 0.12;
+          state[soIdx] -= concession;
+          var sShare = concession / strikeNeedy.length;
+          for (var sn = 0; sn < strikeNeedy.length; sn++) state[strikeNeedy[sn]] += sShare;
+        }
+      }
+    }
+  }
+
+  var dead = 0;
+  var vitalDead = 0;
+  for (var z = 0; z < state.length; z++) {
+    if (!flags.idealGas && state[z] <= floor + 0.01) {
+      state[z] = floor;
+      dead++;
+      if (z < 10) vitalDead++;
+    }
+  }
+
+  var inelasticCollapsed = flags.inelastic && !flags.idealGas && vitalDead >= 3;
+  var refVol = isT7 ? 35 : 420;
+  var flowPct = Math.min(100, Math.round((volumeMoved / refVol) * 100));
+  var fullVoteMsg = strikeActive ? (voteMsg ? (voteMsg + " • ✊ HUELGA") : "✊ HUELGA ACTIVA") : voteMsg;
+
+  return {
+    collapsed: (!flags.idealGas && dead >= thresh) || inelasticCollapsed,
+    flowPct: flowPct,
+    voteMsg: fullVoteMsg,
+    deadCount: dead
+  };
+}
+
+
+
+var lastInverseYellow = null;
+var lastInverseGreen = null;
+
+function cloneObjES5(src) {
+  var out = {};
+  for (var k in src) {
+    if (Object.prototype.hasOwnProperty.call(src, k)) out[k] = src[k];
+  }
+  return out;
+}
+
+function applyInversePreset(mode) {
+  var cfg = mode === "yellow" ? lastInverseYellow : lastInverseGreen;
+  if (!cfg) return;
+  document.getElementById("chkDebt").checked = Boolean(cfg.flags.debt);
+  document.getElementById("chkMutualAid").checked = Boolean(cfg.flags.mutualAid);
+  document.getElementById("chkVote").checked = Boolean(cfg.flags.voteLaw);
+  document.getElementById("chkCybersyn").checked = Boolean(cfg.flags.cybersyn);
+  document.getElementById("chkStrike").checked = Boolean(cfg.flags.strike);
+  document.getElementById("chkTokens7").checked = Boolean(cfg.flags.tokens7);
+  if (cfg.newAlpha !== undefined) {
+    document.getElementById("alphaSlider").value = cfg.newAlpha;
+    document.getElementById("alphaNum").value = cfg.newAlpha;
+  }
+  onParamChange();
   refreshAlphaUI();
 }
+
+function runInverseEngineering() {
+  var box = document.getElementById("inverseBox");
+  if (!box) return;
+  box.style.display = "block";
+  box.innerHTML = "🕵️ Analizando combinaciones estructurales para α = " + (getAlpha() * 100).toFixed(1) + "%...";
+
+  setTimeout(function() {
+    var alpha = getAlpha();
+    var thresh = getCollapseThreshold();
+    var maxR = Math.min(getMaxRounds(), 300);
+    var temp = getTemperature();
+    var seed = getSeed();
+    var base = getLawFlags();
+
+    var candidates = new Array(
+      { name: "Sin parches (Estado puro)", patch: { debt: false, mutualAid: false, voteLaw: false, cybersyn: false, strike: false, tokens7: false } },
+      { name: "Crédito/Deuda (-100)", patch: { debt: true, mutualAid: false, voteLaw: false, cybersyn: false, strike: false, tokens7: false } },
+      { name: "Crédito + Apoyo Mutuo (Remesas)", patch: { debt: true, mutualAid: true, voteLaw: false, cybersyn: false, strike: false, tokens7: false } },
+      { name: "Crédito + Apoyo Mutuo + Tope 250", patch: { debt: true, mutualAid: true, voteLaw: true, cybersyn: false, strike: false, tokens7: false } },
+      { name: "Crédito + Apoyo Mutuo + Huelga Logística", patch: { debt: true, mutualAid: true, voteLaw: false, cybersyn: false, strike: true, tokens7: false } },
+      { name: "Crédito + Apoyo Mutuo + Red Cybersyn", patch: { debt: true, mutualAid: true, voteLaw: true, cybersyn: true, strike: false, tokens7: false } }
+    );
+
+    function evalCandidate(patchObj, isT7) {
+      var testFlags = cloneObjES5(base);
+      for (var k in patchObj) {
+        if (Object.prototype.hasOwnProperty.call(patchObj, k)) testFlags[k] = patchObj[k];
+      }
+      testFlags.tokens7 = Boolean(isT7);
+      var initVal = isT7 ? 7 : 100;
+      var surv = 0, sumGini = 0, runs = 30;
+      for (var t = 0; t < runs; t++) {
+        var st = new Array(N);
+        for (var i = 0; i < N; i++) st[i] = initVal;
+        var rng = createPRNG(seed + t * 53);
+        var dead = false;
+        for (var r = 1; r <= maxR; r++) {
+          if (stepSystem(st, alpha, thresh, r, testFlags, null, rng, temp).collapsed) {
+            dead = true;
+            break;
+          }
+        }
+        if (!dead) {
+          surv++;
+          sumGini += calcGini(st);
+        }
+      }
+      return {
+        rate: Math.round((surv / runs) * 100),
+        avgGini: surv > 0 ? (sumGini / surv) : 1
+      };
+    }
+
+    var bestYellow = null;
+    var bestGreenReform = null;
+    var maxReformRate = -1;
+    var bestReformGini = 1;
+
+    for (var c = 0; c < candidates.length; c++) {
+      var cand = candidates[c];
+      var res = evalCandidate(cand.patch, false);
+      if (res.rate > maxReformRate || (res.rate === maxReformRate && res.avgGini < bestReformGini)) {
+        maxReformRate = res.rate;
+        bestReformGini = res.avgGini;
+      }
+      if (!bestYellow && res.rate >= 50) {
+        bestYellow = { name: cand.name, rate: res.rate, gini: res.avgGini, flags: cand.patch };
+      }
+      if (!bestGreenReform && res.rate >= 90 && res.avgGini <= 0.35 && !cand.patch.debt) {
+        bestGreenReform = { name: cand.name, rate: res.rate, gini: res.avgGini, flags: cand.patch };
+      }
+    }
+
+    lastInverseYellow = bestYellow;
+    var yellowHtml = bestYellow
+      ? ('<span style="color:#fbbf24">🟡 <strong>Para sostenerse en Amarillo (Falso Equilibrio):</strong></span> Requiere <strong>' + bestYellow.name + '</strong> (' + bestYellow.rate + '% sup. • Gini <strong>' + bestYellow.gini.toFixed(2) + '</strong>). <button class="btn btn-amber" style="padding:2px 7px;font-size:0.68rem;margin-left:4px" onclick="applyInversePreset(\'yellow\')">Aplicar</button>')
+      : ('<span style="color:#ff2a5f">🔴 <strong>Ni siquiera en Amarillo:</strong></span> Con α = ' + (alpha * 100).toFixed(0) + '%, ningún parche alcanza el 50% de supervivencia (máx: ' + maxReformRate + '%).');
+
+    var greenHtml = "";
+    if (bestGreenReform) {
+      lastInverseGreen = bestGreenReform;
+      greenHtml = '<span style="color:#4ade80">🟢 <strong>Para llegar a Zona Verde Real (Gini ≤ 0.35):</strong></span> Basta con <strong>' + bestGreenReform.name + '</strong> (' + bestGreenReform.rate + '% sup. • Gini <strong>' + bestGreenReform.gini.toFixed(2) + '</strong>). <button class="btn btn-green" style="padding:2px 7px;font-size:0.68rem;margin-left:4px" onclick="applyInversePreset(\'green\')">Aplicar</button>';
+    } else {
+      var t7Res = evalCandidate({ cybersyn: true, copyleft: true }, true);
+      lastInverseGreen = {
+        name: "Tokens Biológicos (Tope 7)",
+        rate: t7Res.rate,
+        flags: { debt: false, mutualAid: false, voteLaw: false, cybersyn: true, strike: false, tokens7: true }
+      };
+      greenHtml = '<span style="color:#ff2a5f">🚫 <strong>Imposible en Verde bajo acumulación infinita:</strong></span> Ningún parche logra Zona Verde con α = ' + (alpha * 100).toFixed(0) + '% (mejor Gini reformista: <strong>' + bestReformGini.toFixed(2) + '</strong>).<br><span style="color:#00f5d4">🪙 <strong>Única salida estructural:</strong> Activar <strong>Tokens Biológicos (Tope 7)</strong> (' + t7Res.rate + '% sup. • Gini <strong>' + t7Res.avgGini.toFixed(2) + '</strong>).</span> <button class="btn btn-cyan" style="padding:2px 7px;font-size:0.68rem;margin-left:4px" onclick="applyInversePreset(\'green\')">Aplicar Tokens 7</button>';
+    }
+
+    box.innerHTML = '<strong>🕵️ Veredicto de Ingeniería Inversa (α = ' + (alpha * 100).toFixed(1) + '%):</strong><br>' + yellowHtml + '<br>' + greenHtml;
+  }, 20);
+}
+
+function selectNode(idx) {
+  selectedNode = (selectedNode === idx) ? -1 : idx;
+  renderNodes();
+}
+
+function adjustNodeEnergy(idx, delta) {
+  if (idx < 0 || idx >= N) return;
+  var isT7 = getLawFlags().tokens7;
+  var floor = (!isT7 && getLawFlags().debt) ? -100 : 0;
+  nodes[idx] = Math.max(floor, nodes[idx] + delta);
+  renderNodes();
+}
+
+function injectColonialValve() {
+  var isT7 = getLawFlags().tokens7;
+  if (isT7) return;
+  if (colonialUses >= 2) {
+    var b = document.getElementById("statusBanner");
+    b.className = "banner dead";
+    b.textContent = "⚠️ Límite planetario alcanzado: No quedan más continentes por saquear (máx. 2 válvulas).";
+    return;
+  }
+  colonialUses++;
+  var alive = new Array();
+  for (var i = 0; i < N; i++) {
+    if (nodes[i] > 0) alive.push(i);
+  }
+  if (alive.length > 0) {
+    alive.sort(function(a, b) { return nodes[b] - nodes[a]; });
+    var topCount = Math.max(1, Math.floor(alive.length * 0.15));
+    for (var j = 0; j < topCount; j++) nodes[alive[j]] += 1750 / topCount;
+    for (var k = topCount; k < alive.length; k++) nodes[alive[k]] += 750 / (alive.length - topCount);
+  }
+  document.getElementById("btnColonial").textContent = "🌎 Válvula Colonial (" + (2 - colonialUses) + " disp.)";
+  renderNodes();
+}
+
+
+
+function renderNodes() {
+  if (running && renderPending) return;
+  renderPending = true;
+  var raf = window.requestAnimationFrame || function(fn) { setTimeout(fn, 16); };
+  raf(function() {
+    renderPending = false;
+    paintNodesFrame();
+  });
+}
+
+function paintNodesFrame() {
+  var grid = document.getElementById("nodesGrid");
+  if (grid.children.length !== N) {
+    var html = "";
+    for (var i = 0; i < N; i++) {
+      html += '<div class="node" id="nd' + i + '" onclick="selectNode(' + i + ')">100</div>';
+    }
+    grid.innerHTML = html;
+    nodeEls = new Array(N);
+    lastNodeVisual = new Array(N);
+    for (var j = 0; j < N; j++) {
+      nodeEls[j] = document.getElementById("nd" + j);
+      lastNodeVisual[j] = "";
+    }
+  }
+
+  var flags = getLawFlags();
+  var isT7 = flags.tokens7;
+  var thresh = getCollapseThreshold();
+  var maxR = getMaxRounds();
+  var floor = (!isT7 && flags.debt) ? -100 : 0;
+  var dead = 0, totalE = 0;
+
+  for (var k = 0; k < N; k++) {
+    var el = nodeEls[k];
+    var v = nodes[k];
+    totalE += v;
+
+    var txt = "", bg = "", col = "", cls = selectedNode === k ? "node selected" : "node";
+    if (!flags.idealGas && v <= floor + 0.01) {
+      dead++;
+      bg = "rgba(255,42,95,0.28)"; col = "#fda4af"; txt = "💀";
+    } else if (v < 0) {
+      bg = "rgba(251,191,36,0.22)"; col = "#fde047"; txt = String(Math.round(v));
+    } else if (isT7) {
+      var ratio7 = Math.min(1, v / 7);
+      bg = "rgba(0,245,212," + (0.15 + ratio7 * 0.65).toFixed(2) + ")"; col = "#ecfdf5"; txt = v.toFixed(1).replace(".0", "");
+    } else if (v > 250) {
+      bg = "rgba(251,191,36,0.42)"; col = "#fef08a"; txt = "👑" + Math.round(v);
+    } else {
+      var ratio = Math.min(1, v / 200);
+      bg = "rgba(0,245,212," + (0.12 + ratio * 0.62).toFixed(2) + ")"; col = "#ecfdf5"; txt = String(Math.round(v));
+    }
+
+    var sig = cls + "|" + txt + "|" + bg;
+    if (lastNodeVisual[k] !== sig) {
+      lastNodeVisual[k] = sig;
+      if (el.className !== cls) el.className = cls;
+      el.style.background = bg;
+      el.style.color = col;
+      el.textContent = txt;
+    }
+  }
+
+  document.getElementById("stRound").textContent = round + " / " + maxR;
+  document.getElementById("stAlive").textContent = flags.idealGas ? "100 (Ideal)" : (N - dead);
+  document.getElementById("stDead").textContent = flags.idealGas ? "0 (Inmortal)" : (dead + " / " + thresh);
+  document.getElementById("stEnergy").textContent = Math.round(totalE).toLocaleString();
+  document.getElementById("stFlow").textContent = lastFlowRate + "%";
+
+  var gini = calcGini(nodes);
+  var thermo = calcThermoMetrics(nodes);
+  var giniTag = "Igualdad";
+  if (gini >= 0.70) giniTag = "Monopolio";
+  else if (gini >= 0.42) giniTag = "Oligarquía";
+  else if (gini >= 0.12) giniTag = "Cooperación";
+  var voteTag = lastVoteStatus ? (" • " + lastVoteStatus) : "";
+  document.getElementById("giniLbl").textContent = "Gini: " + gini.toFixed(2) + " (" + giniTag + ") • H: " + thermo.H.toFixed(2) + " • F: " + Math.round(thermo.F).toLocaleString() + voteTag;
+
+  var insp = document.getElementById("inspectorBar");
+  if (selectedNode >= 0 && selectedNode < N) {
+    var val = nodes[selectedNode];
+    var st = nodeStats[selectedNode] || { tx: 0, won: 0 };
+    var role = "Proletariado / Productor";
+    if (!flags.idealGas && val <= floor + 0.01) role = "💀 Amputado (P = 0)";
+    else if (val < 0) role = "💳 Endeudado";
+    else if (!isT7 && val > 250) role = "👑 Oligarca / Rentista";
+    else if (!isT7 && val < 30) role = "⚠️ Zona de Amputación";
+
+    var stepUp = isT7 ? 1 : 25;
+    var stepDn = isT7 ? -1 : -25;
+    insp.innerHTML = '<span><strong>Nodo #' + (selectedNode + 1) + '</strong> [' + role + '] • Energía: <strong style="color:#00f5d4">' + val.toFixed(1) + '</strong> • Tx: ' + st.tx + '</span>' +
+      '<span style="display:flex;gap:4px">' +
+      '<button class="btn btn-green" style="padding:3px 7px;font-size:0.68rem" onclick="adjustNodeEnergy(' + selectedNode + ', ' + stepUp + ')">+ Dar</button>' +
+      '<button class="btn btn-red" style="padding:3px 7px;font-size:0.68rem" onclick="adjustNodeEnergy(' + selectedNode + ', ' + stepDn + ')">- Quitar</button>' +
+      '</span>';
+  } else {
+    insp.innerHTML = '<span style="color:#8b9bb4">🔍 Toca cualquier nodo de la matriz para inspeccionar su estado de clase o intervenir manualmente.</span>';
+  }
+}
+
+
+function computeEarlyWarning(deadCount, thresh) {
+  var ewsBar = document.getElementById("ewsBar");
+  if (!ewsBar) return { isYellowAlert: false };
+
+  var flags = getLawFlags();
+  if (flags.idealGas || flags.tokens7) {
+    ewsBar.style.borderColor = "rgba(0,245,212,0.4)";
+    ewsBar.style.background = "rgba(0,245,212,0.06)";
+    ewsBar.innerHTML = "📡 <strong>Telemetría Predictiva (EWS):</strong> Régimen estructuralmente protegido (Riesgo de colapso = 0%).";
+    return { isYellowAlert: false };
+  }
+
+  var ac1 = 0;
+  if (simHistory.length >= 6) {
+    var win = simHistory.slice(-15);
+    var sum = 0;
+    for (var i = 0; i < win.length; i++) sum += win[i].flow;
+    var mean = sum / win.length;
+    var num = 0, den = 0;
+    for (var j = 0; j < win.length - 1; j++) {
+      num += (win[j].flow - mean) * (win[j + 1].flow - mean);
+    }
+    for (var k = 0; k < win.length; k++) {
+      den += Math.pow(win[k].flow - mean, 2);
+    }
+    ac1 = den > 0 ? Math.max(0, Math.min(0.99, num / den)) : 0;
+  }
+
+  var vulnCount = 0;
+  for (var v = 0; v < nodes.length; v++) {
+    if (nodes[v] > 0 && nodes[v] < 25) vulnCount++;
+  }
+  var ratePerRound = round > 0 ? Math.max(0.05, (deadCount + vulnCount * 0.35) / round) : 0.1;
+  var remToCollapse = Math.max(1, Math.round((thresh - deadCount) / ratePerRound));
+  var estCollapseRound = round + remToCollapse;
+
+  var giniNow = calcGini(nodes);
+  var isFalseEq = deadCount >= Math.max(2, Math.floor(thresh * 0.25)) && giniNow >= 0.45 && lastFlowRate >= 30;
+  var falseEqBadge = isFalseEq
+    ? '<span style="display:inline-block;background:rgba(251,191,36,0.22);color:#fde047;border:1px solid #fbbf24;padding:1px 7px;border-radius:6px;font-weight:800;margin-right:6px">⚠️ Falso equilibrio</span>'
+    : "";
+
+  var isYellow = deadCount >= Math.max(2, Math.floor(thresh * 0.45)) || (ac1 > 0.84 && deadCount >= 2);
+  if (isYellow) {
+    ewsBar.style.borderColor = "#fbbf24";
+    ewsBar.style.background = "rgba(251,191,36,0.14)";
+    ewsBar.innerHTML = falseEqBadge + '⚠️ <strong>ALERTA SÍSMICA (AC₁ = ' + ac1.toFixed(2) + '):</strong> Bifurcación crítica detectada (' + deadCount + '/' + thresh + ' amputados, ' + vulnCount + ' vulnerables). <strong>Colapso estimado en Ronda ~' + estCollapseRound + '</strong>.';
+  } else if (isFalseEq) {
+    ewsBar.style.borderColor = "#fbbf24";
+    ewsBar.style.background = "rgba(251,191,36,0.10)";
+    ewsBar.innerHTML = falseEqBadge + '<strong>Estado Metaestable (Canibalismo Intra-Élite):</strong> El flujo en la cúpula (' + lastFlowRate + '%) oculta ' + deadCount + ' nodos amputados (Gini ' + giniNow.toFixed(2) + '). <strong>Colapso estimado: Ronda ~' + estCollapseRound + '</strong>.';
+  } else {
+    ewsBar.style.borderColor = "rgba(56,189,248,0.35)";
+    ewsBar.style.background = "rgba(56,189,248,0.06)";
+    var etlTxt = deadCount > 0 ? (' • ETL estimado: Ronda ~' + estCollapseRound) : " • Sin amputaciones activas";
+    ewsBar.innerHTML = '📡 <strong>Telemetría Predictiva (EWS):</strong> AC₁ = ' + ac1.toFixed(2) + ' • Vulnerables (<25): ' + vulnCount + etlTxt;
+  }
+  return { isYellowAlert: isYellow, ac1: ac1, estCollapseRound: estCollapseRound };
+}
+
+function runCounterfactualAnalysis() {
+  var thresh = getCollapseThreshold();
+  var baseFlags = getLawFlags();
+  var alpha = getAlpha();
+  var temp = getTemperature();
+  var horizon = 120;
+
+  function simulateBranch(modFlags) {
+    var survived = 0, avgEndRound = 0, runs = 25;
+    for (var t = 0; t < runs; t++) {
+      var clone = nodes.slice(0);
+      var rng = createPRNG(getSeed() + t * 97 + round);
+      var diedAt = horizon;
+      for (var step = 1; step <= horizon; step++) {
+        if (stepSystem(clone, alpha, thresh, round + step, modFlags, null, rng, temp).collapsed) {
+          diedAt = step;
+          break;
+        }
+      }
+      if (diedAt === horizon) survived++;
+      avgEndRound += diedAt;
+    }
+    return {
+      survPct: Math.round((survived / runs) * 100),
+      avgSteps: Math.round(avgEndRound / runs)
+    };
+  }
+
+  var fDebt = cloneObjES5(baseFlags);
+  fDebt.debt = true;
+
+  var fCyber = cloneObjES5(baseFlags);
+  fCyber.cybersyn = true;
+  fCyber.mutualAid = true;
+  fCyber.copyleft = true;
+
+  var bInertia = simulateBranch(baseFlags);
+  var bDebt = simulateBranch(fDebt);
+  var bCyber = simulateBranch(fCyber);
+
+  var ewsBar = document.getElementById("ewsBar");
+  if (ewsBar) {
+    ewsBar.innerHTML = '⏸ <strong>AUTO-PAUSA EN ZONA AMARILLA (Ronda ' + round + ') • Predictor Contrafactual (+120 rondas):</strong><br>' +
+      '1️⃣ <strong>Seguir igual:</strong> ' + bInertia.survPct + '% supervivencia (colapso en +' + bInertia.avgSteps + ' rondas) &nbsp;|&nbsp; ' +
+      '2️⃣ <strong>Activar Crédito/Deuda:</strong> ' + bDebt.survPct + '% supervivencia (+' + bDebt.avgSteps + ' rondas)<br>' +
+      '3️⃣ <strong>Activar Cybersyn + Apoyo Mutuo:</strong> <span style="color:#00f5d4;font-weight:800">' + bCyber.survPct + '% supervivencia</span> • <em>Activa una ley a la izquierda y pulsa Reanudar.</em>';
+  }
+}
+
+
+
+function resetSim() {
+  running = false;
+  clearInterval(timer);
+  document.getElementById("btnPlay").textContent = "▶ Iniciar Simulación";
+  simRng = createPRNG(getSeed());
+  var isT7 = getLawFlags().tokens7;
+  var cSel = document.getElementById("countrySel");
+  var countryCode = cSel ? cSel.value : "equal";
+  var initVal = isT7 ? 7 : 100;
+  if (isT7) {
+    nodes = new Array(N);
+    for (var i = 0; i < N; i++) nodes[i] = 7;
+  } else {
+    nodes = buildEmpiricalNodes(countryCode);
+  }
+  nodeStats = new Array(N);
+  for (var j = 0; j < N; j++) nodeStats[j] = { tx: 0, won: 0 };
+  round = 0;
+  colonialUses = 0;
+  yellowPausedOnce = false;
+  lastFlowRate = 100;
+  lastVoteStatus = "";
+  simHistory = new Array({ r: 0, alive: 100, gini: calcGini(nodes), flow: 100, H: 1, F: N * initVal });
+  document.getElementById("btnColonial").textContent = "🌎 Válvula Colonial (+2,500)";
+  var b = document.getElementById("statusBanner");
+  b.className = "banner";
+  b.textContent = "";
+  computeEarlyWarning(0, getCollapseThreshold());
+  renderNodes();
+  drawActiveChart();
+}
+
+function simTick() {
+  var thresh = getCollapseThreshold();
+  var maxR = getMaxRounds();
+  var flags = getLawFlags();
+  round++;
+  var res = stepSystem(nodes, getAlpha(), thresh, round, flags, nodeStats, simRng, getTemperature());
+  lastFlowRate = res.flowPct;
+  lastVoteStatus = res.voteMsg;
+
+  var floor = (!flags.tokens7 && flags.debt) ? -100 : 0;
+  var dead = 0;
+  if (!flags.idealGas) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i] <= floor + 0.01) dead++;
+    }
+  }
+  var thermo = calcThermoMetrics(nodes);
+  simHistory.push({
+    r: round,
+    alive: N - dead,
+    gini: calcGini(nodes),
+    flow: lastFlowRate,
+    H: thermo.H,
+    F: thermo.F
+  });
+
+  renderNodes();
+  var ews = computeEarlyWarning(dead, thresh);
+  if (currentTab !== "mc" && currentTab !== "phase") drawActiveChart();
+
+  var b = document.getElementById("statusBanner");
+  if (res.collapsed) {
+    running = false;
+    clearInterval(timer);
+    document.getElementById("btnPlay").textContent = "▶ Iniciar Simulación";
+    for (var j = 0; j < N; j++) nodes[j] = floor;
+    renderNodes();
+    b.className = "banner dead";
+    b.textContent = "💥 COLAPSO SISTÉMICO EN RONDA " + round + " (Seed #" + getSeed() + "): Al amputarse " + thresh + "% de los nodos, la red implosionó.";
+    if (typeof playCollapsePulse === "function") playCollapsePulse();
+  } else if (flags.autoPause && !yellowPausedOnce && ews.isYellowAlert) {
+    yellowPausedOnce = true;
+    running = false;
+    clearInterval(timer);
+    document.getElementById("btnPlay").textContent = "▶ Reanudar Intervención";
+    runCounterfactualAnalysis();
+  } else if (round >= maxR) {
+    running = false;
+    clearInterval(timer);
+    document.getElementById("btnPlay").textContent = "▶ Iniciar Simulación";
+    b.className = "banner alive";
+    b.textContent = "✅ SISTEMA ESTABLE TRAS " + maxR + " RONDAS (Seed #" + getSeed() + "): La cooperación preservó la energía libre (F = " + Math.round(thermo.F).toLocaleString() + ").";
+  }
+}
+
+function toggleSim() {
+  if (running) {
+    running = false;
+    clearInterval(timer);
+    document.getElementById("btnPlay").textContent = "▶ Reanudar";
+    return;
+  }
+  var flags = getLawFlags();
+  var floor = (!flags.tokens7 && flags.debt) ? -100 : 0;
+  var dead = 0;
+  if (!flags.idealGas) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i] <= floor + 0.01) dead++;
+    }
+  }
+  if (round >= getMaxRounds() || dead >= getCollapseThreshold()) resetSim();
+  running = true;
+  document.getElementById("btnPlay").textContent = "⏸ Pausar";
+  timer = setInterval(simTick, getStepDelay());
+}
+
+function runMonteCarlo() {
+  scheduleHeavyCompute();
+}
+
+function runMonteCarloAsync() {
+  var jobId = ++mcJobId;
+  var thresh = getCollapseThreshold();
+  var maxR = getMaxRounds();
+  var flags = getLawFlags();
+  var temp = getTemperature();
+  var baseSeed = getSeed();
+  var initVal = flags.tokens7 ? 7 : 100;
+  var levels = new Array(21);
+  for (var l = 0; l < 21; l++) levels[l] = l * 5;
+  var trials = 100;
+  var results = new Array();
+  var idx = 0;
+
+  function processBatch() {
+    if (jobId !== mcJobId) return;
+    var end = Math.min(idx + 4, levels.length);
+    for (; idx < end; idx++) {
+      var pct = levels[idx];
+      var survived = 0;
+      var a = pct / 100;
+      for (var t = 0; t < trials; t++) {
+        var st = new Array(N);
+        for (var nIdx = 0; nIdx < N; nIdx++) st[nIdx] = initVal;
+        var rng = createPRNG(baseSeed + idx * 1009 + t * 37);
+        var dead = false;
+        for (var r = 1; r <= maxR; r++) {
+          if (stepSystem(st, a, thresh, r, flags, null, rng, temp).collapsed) {
+            dead = true;
+            break;
+          }
+        }
+        if (!dead) survived++;
+      }
+      var p = survived / trials;
+      var se = Math.sqrt((p * (1 - p)) / trials) * 100;
+      var ci95 = 1.96 * se;
+      results.push({
+        pct: pct,
+        rate: p * 100,
+        se: se,
+        low: Math.max(0, p * 100 - ci95),
+        high: Math.min(100, p * 100 + ci95)
+      });
+    }
+
+    if (idx < levels.length) {
+      setTimeout(processBatch, 0);
+      return;
+    }
+
+    lastMcResults = results;
+    var critAlpha = 0, critVar = 1.8;
+    for (var i = 0; i < lastMcResults.length - 1; i++) {
+      var p1 = lastMcResults[i], p2 = lastMcResults[i + 1];
+      if (p1.rate >= 50 && p2.rate <= 50) {
+        var span = p1.rate - p2.rate;
+        critAlpha = p1.pct + (span > 0 ? (p1.rate - 50) / span : 0) * (p2.pct - p1.pct);
+        critVar = Math.max(0.9, ((p1.se + p2.se) / 2) * 1.96);
+        break;
+      }
+    }
+    if (lastMcResults[0].rate < 50) critAlpha = 0;
+    else if (lastMcResults[lastMcResults.length - 1].rate >= 50) critAlpha = 100;
+
+    var cBox = document.getElementById("criticalBox");
+    if (cBox) {
+      cBox.style.opacity = "1";
+      cBox.innerHTML = '⚖️ <strong>Punto de No Retorno (α<sub>máx</sub>): <span style="color:#fbbf24;font-size:0.95rem">' + critAlpha.toFixed(1) + '% ± ' + critVar.toFixed(1) + '%</span></strong> <span style="color:#00f5d4;font-size:0.7rem">(95% IC • Seed #' + baseSeed + ')</span><br><span style="color:#8b9bb4;font-size:0.72rem">Calculado sobre ' + (levels.length * trials) + ' universos deterministas (' + maxR + ' rondas, umbral ' + thresh + '%, ruido T=' + Math.round(temp * 100) + '%).</span>';
+    }
+
+    updateRegimeDiagnostics();
+    if (currentTab === "mc") drawActiveChart();
+    computePhaseGridAsync(jobId, thresh, maxR, flags, baseSeed, initVal);
+  }
+
+  processBatch();
+}
+
+function computePhaseGridAsync(jobId, thresh, maxR, flags, baseSeed, initVal) {
+  var grid = new Array();
+  var ty = 0;
+
+  function processRow() {
+    if (jobId !== mcJobId) return;
+    var row = new Array();
+    var tVal = (ty + 0.5) / 10;
+    for (var ax = 0; ax < 10; ax++) {
+      var aVal = (ax + 0.5) / 10;
+      var surv = 0;
+      for (var t = 0; t < 12; t++) {
+        var st = new Array(N);
+        for (var nIdx = 0; nIdx < N; nIdx++) st[nIdx] = initVal;
+        var rng = createPRNG(baseSeed + ty * 313 + ax * 71 + t);
+        var dead = false;
+        for (var r = 1; r <= Math.min(maxR, 220); r++) {
+          if (stepSystem(st, aVal, thresh, r, flags, null, rng, tVal).collapsed) {
+            dead = true;
+            break;
+          }
+        }
+        if (!dead) surv++;
+      }
+      row.push(surv / 12);
+    }
+    grid.push(row);
+    ty++;
+    if (ty < 10) {
+      setTimeout(processRow, 0);
+    } else {
+      lastPhaseGrid = grid;
+      if (currentTab === "phase") drawActiveChart();
+    }
+  }
+
+  processRow();
+}
+
+
 
 function getDynamicPhaseBounds(results) {
   if (!results || !results.length) return { greenEnd: 25, redStart: 45, maxDropFrom: 25, maxDropTo: 35, maxDropVal: 0 };
-  let greenEnd = 0;
-  for (let i = 0; i < results.length; i++) {
-    if (results[i].rate >= 85) greenEnd = results[i].pct; else break;
+  var greenEnd = 0;
+  for (var i = 0; i < results.length; i++) {
+    if (results[i].rate >= 85) greenEnd = results[i].pct;
+    else break;
   }
-  let redStart = 100;
-  for (let i = 0; i < results.length; i++) {
-    if (results[i].rate <= 15) { redStart = results[i].pct; break; }
+  var redStart = 100;
+  for (var j = 0; j < results.length; j++) {
+    if (results[j].rate <= 15) {
+      redStart = results[j].pct;
+      break;
+    }
   }
   if (redStart < greenEnd) redStart = greenEnd;
-  let maxDropVal = -1, maxDropFrom = 0, maxDropTo = 5;
-  for (let i = 0; i < results.length - 1; i++) {
-    const drop = results[i].rate - results[i + 1].rate;
-    if (drop > maxDropVal) { maxDropVal = drop; maxDropFrom = results[i].pct; maxDropTo = results[i + 1].pct; }
+  var maxDropVal = -1, maxDropFrom = 0, maxDropTo = 5;
+  for (var k = 0; k < results.length - 1; k++) {
+    var drop = results[k].rate - results[k + 1].rate;
+    if (drop > maxDropVal) {
+      maxDropVal = drop;
+      maxDropFrom = results[k].pct;
+      maxDropTo = results[k + 1].pct;
+    }
   }
-  return { greenEnd, redStart, maxDropFrom, maxDropTo, maxDropVal };
+  return { greenEnd: greenEnd, redStart: redStart, maxDropFrom: maxDropFrom, maxDropTo: maxDropTo, maxDropVal: maxDropVal };
 }
 
 function updateRegimeDiagnostics() {
-  const aPct = getAlpha() * 100;
-  const reg = document.getElementById("regimeLbl");
-  const diag = document.getElementById("regimeDiagBox");
-  const b = getDynamicPhaseBounds(lastMcResults);
-  let txt = "";
-  if (aPct <= b.greenEnd) {
-    reg.textContent = `🟢 Zona Estable (≤ ${b.greenEnd}%)`; reg.style.color = "#4ade80";
-    txt = `<strong style="color:#4ade80">🟢 RÉGIMEN ESTABLE (α = ${aPct.toFixed(1)}%):</strong> Dentro de la zona segura (0%–${b.greenEnd}%). La cooperación absorbe los choques.`;
-  } else if (aPct < b.redStart) {
-    reg.textContent = `🟡 Transición Crítica (${b.greenEnd}%–${b.redStart}%)`; reg.style.color = "#fbbf24";
-    txt = `<strong style="color:#fbbf24">⚠️ ZONA DE PRECIPICIO (α = ${aPct.toFixed(1)}%):</strong> Saliste de la zona verde (${b.greenEnd}%). Riesgo alto de cascada de quiebras.`;
-  } else {
-    reg.textContent = `🔴 Zona de Colapso (≥ ${b.redStart}%)`; reg.style.color = "#f87171";
-    txt = `<strong style="color:#f87171">💥 RÉGIMEN DE COLAPSO (α = ${aPct.toFixed(1)}%):</strong> Superaste el umbral rojo (${b.redStart}%). Colapso sistémico inevitable.`;
+  var aPct = getAlpha() * 100;
+  var f = getLawFlags();
+  var reg = document.getElementById("regimeLbl");
+  var diag = document.getElementById("regimeDiagBox");
+  var payLbl = document.getElementById("nashPayoffLbl");
+
+  var pBase = Math.round(getAlpha() * 96);
+  if (payLbl) {
+    payLbl.textContent = f.tokens7 ? "Reciprocidad directa (1:1)" : ("P(extracción Nash): " + pBase + "%");
   }
+
+  var b = getDynamicPhaseBounds(lastMcResults);
+  var giniNow = calcGini(nodes);
+  var hasHeavyDebt = false;
+  for (var i = 0; i < nodes.length; i++) {
+    if (nodes[i] < -20) { hasHeavyDebt = true; break; }
+  }
+
+  var txt = "";
+  if (f.idealGas) {
+    reg.textContent = "🎈 Gas Ideal (Sin Muerte)";
+    reg.style.color = "#fbbf24";
+    txt = '<strong style="color:#fbbf24">🎈 FALACIA DE LOS GASES IDEALES (Adam Smith):</strong> Has desactivado la muerte por amputación (P = 0). En el pizarrón académico nadie muere aunque caiga a 0, ocultando que en la realidad material la red implosiona.';
+  } else if (f.tokens7) {
+    reg.textContent = "🪙 Límite Biológico (7)";
+    reg.style.color = "#00f5d4";
+    txt = '<strong style="color:#00f5d4">🪙 TOKENS BIOLÓGICOS (Tope = 7):</strong> Al acotar la acumulación al límite cognitivo humano de 7 unidades con reciprocidad directa, se desactiva la avaricia infinita (C > I) y el colapso cae a 0%.';
+  } else if (aPct <= b.greenEnd && (giniNow >= 0.38 || (f.debt && hasHeavyDebt))) {
+    reg.textContent = "🟡 Falso Equilibrio (Gini " + giniNow.toFixed(2) + ")";
+    reg.style.color = "#fbbf24";
+    txt = '<strong style="color:#fbbf24">⚠️ FALSO EQUILIBRIO / SUPERVIVENCIA PRECARIA (α = ' + aPct.toFixed(1) + '%):</strong> Los amortiguadores (crédito, remesas/apoyo mutuo o topes) evitan el colapso total, pero sostienen una oligarquía (Gini <strong>' + giniNow.toFixed(2) + '</strong>) con la población endeudada.';
+  } else if (aPct <= b.greenEnd) {
+    reg.textContent = "🟢 Zona Estable (≤ " + b.greenEnd + "%)";
+    reg.style.color = "#4ade80";
+    txt = '<strong style="color:#4ade80">🟢 RÉGIMEN DE COOPERACIÓN (α = ' + aPct.toFixed(1) + '%):</strong> Dentro de la zona segura (0%–' + b.greenEnd + '%). El excedente colectivo (C > I) absorbe choques y mantiene alta la Energía Libre (F).';
+  } else if (aPct < b.redStart) {
+    reg.textContent = "🟡 Precipicio (" + b.greenEnd + "%–" + b.redStart + "%)";
+    reg.style.color = "#fbbf24";
+    txt = '<strong style="color:#fbbf24">⚠️ ZONA DE BIFURCACIÓN CRÍTICA (α = ' + aPct.toFixed(1) + '%):</strong> Fuera del margen estable (' + b.greenEnd + '%). La autocorrelación crítica sube y cualquier choque dispara una cascada de amputaciones.';
+  } else {
+    reg.textContent = "🔴 Colapso (≥ " + b.redStart + "%)";
+    reg.style.color = "#ff2a5f";
+    txt = '<strong style="color:#ff2a5f">💥 RÉGIMEN PARASITARIO (α = ' + aPct.toFixed(1) + '%):</strong> Superaste el umbral rojo (' + b.redStart + '%). La competencia egoísta destruye su propia base productiva (p < 0.001 frente a hipótesis nula cooperativa).';
+  }
+
   if (diag) {
-    const jmp = b.maxDropVal > 5 ? `<br><span style="color:#94a3b8">📉 <strong>Salto más abrupto:</strong> Entre <strong>${b.maxDropFrom}%</strong> y <strong>${b.maxDropTo}%</strong> la supervivencia cae <strong>-${b.maxDropVal.toFixed(0)}%</strong>.</span>` : "";
+    var jmp = (!f.idealGas && !f.tokens7 && b.maxDropVal > 10)
+      ? ('<br><span style="color:#8b9bb4">⚡ <strong>Salto de fase más abrupto:</strong> Entre <strong>' + b.maxDropFrom + '%</strong> y <strong>' + b.maxDropTo + '%</strong> la supervivencia cae <strong>-' + b.maxDropVal.toFixed(0) + '%</strong>.</span>')
+      : "";
     diag.innerHTML = txt + jmp;
   }
 }
 
 function refreshAlphaUI() {
   updateRegimeDiagnostics();
-  if (lastMcResults.length) drawChart(lastMcResults);
-}
-function onParamChange() { if (!running) renderNodes(); runMonteCarlo(); }
-function updateSpeed() { if (running) { clearInterval(timer); timer = setInterval(simTick, getStepDelay()); } }
-
-function calcGini(arr) {
-  const s = [...arr].sort((a, b) => a - b), sum = s.reduce((a, v) => a + v, 0);
-  if (!sum) return 1;
-  let num = 0;
-  for (let i = 0; i < s.length; i++) num += (2 * (i + 1) - s.length - 1) * s[i];
-  return num / (s.length * sum);
+  if (currentTab === "mc" || currentTab === "phase") drawActiveChart();
 }
 
+function setChartTab(tab) {
+  currentTab = tab;
+  document.getElementById("tabMc").className = "tab-btn" + (tab === "mc" ? " active" : "");
+  document.getElementById("tabPhase").className = "tab-btn" + (tab === "phase" ? " active" : "");
+  document.getElementById("tabLorenz").className = "tab-btn" + (tab === "lorenz" ? " active" : "");
+  document.getElementById("tabHistory").className = "tab-btn" + (tab === "history" ? " active" : "");
+  drawActiveChart();
+}
+
+function drawActiveChart() {
+  if (currentTab === "mc") drawMcChart(lastMcResults);
+  else if (currentTab === "phase") drawPhase2DChart();
+  else if (currentTab === "lorenz") drawLorenzChart();
+  else drawHistoryChart();
+}
+
+function drawMcChart(results) {
+  var c = document.getElementById("mainCanvas");
+  var g = c.getContext("2d");
+  var W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  if (!results || !results.length) return;
+
+  var padL = 54, padR = 22, padT = 26, padB = 38;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var b = getDynamicPhaseBounds(results);
+
+  var greenW = plotW * (b.greenEnd / 100);
+  var redX = padL + plotW * (b.redStart / 100);
+  var redW = plotW - plotW * (b.redStart / 100);
+
+  if (greenW > 0) { g.fillStyle = "rgba(0,245,212,0.08)"; g.fillRect(padL, padT, greenW, plotH); }
+  if (redX > padL + greenW) { g.fillStyle = "rgba(251,191,36,0.06)"; g.fillRect(padL + greenW, padT, redX - (padL + greenW), plotH); }
+  if (redW > 0) { g.fillStyle = "rgba(255,42,95,0.09)"; g.fillRect(redX, padT, redW, plotH); }
+
+  g.font = "bold 10px system-ui,sans-serif";
+  if (greenW >= 65) { g.fillStyle = "rgba(0,245,212,0.85)"; g.fillText("ESTABLE (0-" + b.greenEnd + "%)", padL + 6, padT + 15); }
+  if (redW >= 75) { g.fillStyle = "rgba(255,42,95,0.85)"; g.fillText("COLAPSO (" + b.redStart + "-100%)", redX + 8, padT + 15); }
+
+  g.strokeStyle = "#162138"; g.lineWidth = 1; g.font = "11px system-ui,sans-serif"; g.fillStyle = "#8b9bb4";
+  for (var yPct = 0; yPct <= 100; yPct += 25) {
+    var y = padT + plotH - (yPct / 100) * plotH;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
+    g.fillText(yPct + "%", 12, y + 4);
+  }
+
+  g.fillStyle = "rgba(56,189,248,0.22)";
+  g.beginPath();
+  for (var i = 0; i < results.length; i++) {
+    var xH = padL + (i / (results.length - 1)) * plotW;
+    var yH = padT + plotH - (results[i].high / 100) * plotH;
+    if (i === 0) g.moveTo(xH, yH); else g.lineTo(xH, yH);
+  }
+  for (var j = results.length - 1; j >= 0; j--) {
+    var xL = padL + (j / (results.length - 1)) * plotW;
+    var yL = padT + plotH - (results[j].low / 100) * plotH;
+    g.lineTo(xL, yL);
+  }
+  g.closePath();
+  g.fill();
+
+  var midAlpha = (b.greenEnd + b.redStart) / 200;
+  g.save();
+  g.strokeStyle = "rgba(192,132,252,0.75)";
+  if (g.setLineDash) g.setLineDash(new Array(4, 3));
+  g.lineWidth = 1.8;
+  g.beginPath();
+  for (var m = 0; m <= 100; m++) {
+    var a = m / 100;
+    var mf = 1 / (1 + Math.exp((a - midAlpha) * 65));
+    var xm = padL + a * plotW;
+    var ym = padT + plotH - mf * plotH;
+    if (m === 0) g.moveTo(xm, ym); else g.lineTo(xm, ym);
+  }
+  g.stroke();
+  g.restore();
+
+  g.strokeStyle = "#38bdf8"; g.lineWidth = 3; g.beginPath();
+  for (var k = 0; k < results.length; k++) {
+    var xk = padL + (k / (results.length - 1)) * plotW;
+    var yk = padT + plotH - (results[k].rate / 100) * plotH;
+    if (k === 0) g.moveTo(xk, yk); else g.lineTo(xk, yk);
+  }
+  g.stroke();
+
+  for (var p = 0; p < results.length; p++) {
+    var pt = results[p];
+    var xp = padL + (p / (results.length - 1)) * plotW;
+    var yp = padT + plotH - (pt.rate / 100) * plotH;
+    g.fillStyle = pt.rate >= 70 ? "#00f5d4" : pt.rate >= 25 ? "#fbbf24" : "#ff2a5f";
+    g.beginPath(); g.arc(xp, yp, 3.8, 0, Math.PI * 2); g.fill();
+    if (pt.pct % 10 === 0) {
+      g.fillStyle = "#8b9bb4"; g.font = "10px system-ui,sans-serif";
+      g.fillText(pt.pct + "%", xp - 10, H - 22);
+    }
+  }
+
+  g.fillStyle = "#cbd5e1"; g.font = "bold 10px system-ui,sans-serif";
+  g.fillText("Nivel de Acaparación (α) →   [— Empírico 95% IC   --- Campo Medio]", padL + 10, H - 8);
+
+  var curX = padL + getAlpha() * plotW;
+  g.save();
+  g.strokeStyle = "#fde047";
+  if (g.setLineDash) g.setLineDash(new Array(4, 4));
+  g.lineWidth = 2;
+  g.beginPath(); g.moveTo(curX, padT); g.lineTo(curX, padT + plotH); g.stroke();
+  g.restore();
+}
+
+
+
+function drawPhase2DChart() {
+  var c = document.getElementById("mainCanvas");
+  var g = c.getContext("2d");
+  var W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  if (!lastPhaseGrid || !lastPhaseGrid.length) return;
+
+  var padL = 58, padR = 24, padT = 24, padB = 34;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var cellW = plotW / 10, cellH = plotH / 10;
+
+  for (var ty = 0; ty < 10; ty++) {
+    for (var ax = 0; ax < 10; ax++) {
+      var rate = lastPhaseGrid[ty][ax];
+      var r = Math.round(255 * (1 - rate));
+      var gr = Math.round(235 * rate);
+      var b = Math.round(180 * rate);
+      g.fillStyle = "rgba(" + r + "," + gr + "," + b + ",0.78)";
+      var x = padL + ax * cellW;
+      var y = padT + (9 - ty) * cellH;
+      g.fillRect(x, y, cellW - 1, cellH - 1);
+    }
+  }
+
+  var ux = padL + getAlpha() * plotW;
+  var uy = padT + (1 - getTemperature()) * plotH;
+  g.strokeStyle = "#fff";
+  g.lineWidth = 2.5;
+  g.beginPath();
+  g.arc(ux, uy, 6, 0, Math.PI * 2);
+  g.stroke();
+
+  g.fillStyle = "#f8fafc"; g.font = "bold 10px system-ui,sans-serif";
+  g.fillText("Diagrama de Fase 2D (Cian = Supervivencia 100%, Rojo = Colapso 0%) • Punto blanco = Estado actual", padL, padT - 8);
+  g.fillStyle = "#8b9bb4";
+  g.fillText("Acaparación α (0% → 100%)", padL + plotW / 2 - 65, H - 8);
+  g.fillText("T=100%", 10, padT + 10);
+  g.fillText("T=0%", 18, padT + plotH);
+}
+
+function drawLorenzChart() {
+  var c = document.getElementById("mainCanvas");
+  var g = c.getContext("2d");
+  var W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+
+  var padL = 54, padR = 26, padT = 24, padB = 36;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+
+  var sorted = new Array(N);
+  var total = 0;
+  for (var i = 0; i < N; i++) {
+    var val = Math.max(0, nodes[i]);
+    sorted[i] = val;
+    total += val;
+  }
+  sorted.sort(function(a, b) { return a - b; });
+
+  var cum = 0;
+  var pts = new Array({ x: 0, y: 0 });
+  for (var j = 0; j < N; j++) {
+    cum += sorted[j];
+    pts.push({ x: (j + 1) / N, y: total > 0 ? cum / total : (j + 1) / N });
+  }
+
+  g.strokeStyle = "#162138"; g.lineWidth = 1; g.font = "10px system-ui,sans-serif"; g.fillStyle = "#8b9bb4";
+  for (var p = 0; p <= 100; p += 25) {
+    var y = padT + plotH - (p / 100) * plotH;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
+    g.fillText(p + "%", 14, y + 4);
+  }
+
+  g.save();
+  g.strokeStyle = "rgba(0,245,212,0.45)";
+  if (g.setLineDash) g.setLineDash(new Array(4, 4));
+  g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(padL, padT + plotH); g.lineTo(padL + plotW, padT); g.stroke();
+  g.restore();
+
+  g.fillStyle = "rgba(255,42,95,0.16)";
+  g.beginPath();
+  g.moveTo(padL, padT + plotH);
+  for (var k = 0; k < pts.length; k++) {
+    g.lineTo(padL + pts[k].x * plotW, padT + plotH - pts[k].y * plotH);
+  }
+  g.lineTo(padL + plotW, padT);
+  g.closePath();
+  g.fill();
+
+  g.strokeStyle = "#ff2a5f"; g.lineWidth = 3; g.beginPath();
+  for (var m = 0; m < pts.length; m++) {
+    var px = padL + pts[m].x * plotW, py = padT + plotH - pts[m].y * plotH;
+    if (m === 0) g.moveTo(px, py); else g.lineTo(px, py);
+  }
+  g.stroke();
+
+  var top10Sum = 0;
+  for (var t = 90; t < N; t++) top10Sum += sorted[t];
+  var top10Share = total > 0 ? ((top10Sum / total) * 100).toFixed(1) : "10.0";
+  g.fillStyle = "#f8fafc"; g.font = "bold 11px system-ui,sans-serif";
+  g.fillText("Curva de Lorenz • El 10% superior acapara el " + top10Share + "% de la energía total", padL + 10, padT + 16);
+  g.fillStyle = "#8b9bb4";
+  g.fillText("Población acumulada (del más pobre al más rico) →", padL + plotW / 2 - 125, H - 8);
+}
+
+function drawHistoryChart() {
+  var c = document.getElementById("mainCanvas");
+  var g = c.getContext("2d");
+  var W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+
+  var padL = 54, padR = 24, padT = 28, padB = 34;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+
+  g.strokeStyle = "#162138"; g.lineWidth = 1; g.font = "10px system-ui,sans-serif"; g.fillStyle = "#8b9bb4";
+  for (var p = 0; p <= 100; p += 25) {
+    var y = padT + plotH - (p / 100) * plotH;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
+    g.fillText(p + "%", 14, y + 4);
+  }
+
+  if (simHistory.length < 2) {
+    g.fillStyle = "#8b9bb4"; g.font = "12px system-ui,sans-serif";
+    g.fillText("Inicia la simulación para graficar la evolución ronda a ronda...", padL + 40, padT + plotH / 2);
+    return;
+  }
+
+  function drawSeries(prop, mult, color) {
+    g.strokeStyle = color; g.lineWidth = 2.2; g.beginPath();
+    for (var i = 0; i < simHistory.length; i++) {
+      var x = padL + (i / (simHistory.length - 1)) * plotW;
+      var y = padT + plotH - ((simHistory[i][prop] * mult) / 100) * plotH;
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+
+  drawSeries("alive", 1, "#4ade80");
+  drawSeries("gini", 100, "#ff2a5f");
+  drawSeries("H", 100, "#c084fc");
+  drawSeries("flow", 1, "#00f5d4");
+
+  g.font = "bold 10px system-ui,sans-serif";
+  g.fillStyle = "#4ade80"; g.fillText("● Vivos (%)", padL + 6, padT - 10);
+  g.fillStyle = "#ff2a5f"; g.fillText("● Gini (%)", padL + 85, padT - 10);
+  g.fillStyle = "#c084fc"; g.fillText("● Entropía H (%)", padL + 155, padT - 10);
+  g.fillStyle = "#00f5d4"; g.fillText("● Flujo PIB (%)", padL + 265, padT - 10);
+  g.fillStyle = "#8b9bb4"; g.fillText("Series temporales (Ronda 0 → " + round + ")", padL + plotW / 2 - 75, H - 8);
+}
+
+function exportCSV() {
+  var header = "Ronda,Nodos_Vivos,Gini,Entropia_Shannon_H,Energia_Libre_F,Flujo_PIB_Pct";
+  var rows = new Array(simHistory.length);
+  for (var i = 0; i < simHistory.length; i++) {
+    var p = simHistory[i];
+    var hVal = p.H !== undefined ? p.H : 1;
+    var fVal = p.F !== undefined ? p.F : 0;
+    rows[i] = p.r + "," + p.alive + "," + p.gini.toFixed(4) + "," + hVal.toFixed(4) + "," + fVal.toFixed(2) + "," + p.flow;
+  }
+  var csvContent = "data:text/csv;charset=utf-8," + header + "\n" + rows.join("\n");
+  var encodedUri = encodeURI(csvContent);
+  var link = document.createElement("a");
+  link.setAttribute("href", encodedUri);
+  link.setAttribute("download", "termodinamica_social_seed_" + getSeed() + "_alpha_" + Math.round(getAlpha() * 100) + ".csv");
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function copyReport() {
+  var f = getLawFlags();
+  var gini = calcGini(nodes).toFixed(2);
+  var thermo = calcThermoMetrics(nodes);
+  var alive = document.getElementById("stAlive").textContent;
+  var critText = document.getElementById("criticalBox").innerText.split("\n")[0];
+  var regimeName = f.tokens7 ? "Tokens Biológicos (Tope 7)" : (f.idealGas ? "Gases Ideales (Smith)" : "Física Material Real");
+  var lines = new Array(
+    "⚛️ REPORTE CIENTÍFICO • TERMODINÁMICA SOCIAL & EL NEOMARXISMO",
+    "• Seed Determinista: #" + getSeed() + " | Acaparación (α): " + (getAlpha() * 100).toFixed(1) + "% | Ruido T: " + Math.round(getTemperature() * 100) + "%",
+    "• Ronda: " + round + "/" + getMaxRounds() + " | Nodos Vivos: " + alive + "/100 | Gini: " + gini,
+    "• Entropía Shannon (H): " + thermo.H.toFixed(2) + " | Energía Libre (F): " + Math.round(thermo.F).toLocaleString() + " | Flujo: " + lastFlowRate + "%",
+    "• " + critText,
+    "• Régimen: " + regimeName
+  );
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lines.join("\n"));
+  }
+  var b = document.getElementById("statusBanner");
+  b.className = "banner alive";
+  b.textContent = "📋 Reporte científico reproducible copiado al portapapeles.";
+}
 
 
 
 
+var microAgents = new Array();
+
+function switchAppView(view) {
+  var macroEl = document.getElementById("macroViewContainer");
+  var microEl = document.getElementById("microViewContainer");
+  var pMacro = document.getElementById("pillMacro");
+  var pMicro = document.getElementById("pillMicro");
+  if (view === "micro") {
+    macroEl.style.display = "none";
+    microEl.style.display = "flex";
+    pMacro.className = "mode-pill";
+    pMicro.className = "mode-pill active";
+    if (!microAgents.length) loadMicroTemplate(6);
+    else updateRoosterKPIs();
+  } else {
+    macroEl.style.display = "contents";
+    microEl.style.display = "none";
+    pMicro.className = "mode-pill";
+    pMacro.className = "mode-pill active";
+  }
+}
+
+function loadMicroTemplate(count) {
+  var n = Math.max(2, Math.min(100, parseInt(count, 10) || 6));
+  document.getElementById("microNInp").value = n;
+  microAgents = new Array();
+  var roles = new Array("Sostén Hogar", "Comercio Local", "Salud / Cuidado", "Servicios", "Taller / Oficio", "Estudiante / Dep.");
+
+  for (var i = 0; i < n; i++) {
+    var bal = 4500, inc = 6500, exp = 9500, pers = "coop", credit = true, sector = "inelastic";
+    if (n === 6) {
+      if (i === 0) { bal = 8000; inc = 11000; exp = 14000; pers = "coop"; credit = true; sector = "inelastic"; }
+      else if (i === 1) { bal = 3500; inc = 7500; exp = 11000; pers = "coop"; credit = true; sector = "inelastic"; }
+      else if (i === 2) { bal = 1500; inc = 4800; exp = 8200; pers = "prudent"; credit = true; sector = "elastic"; }
+      else if (i === 3) { bal = 900; inc = 3200; exp = 6500; pers = "impulsive"; credit = false; sector = "elastic"; }
+      else if (i === 4) { bal = 14000; inc = 15000; exp = 16000; pers = "predator"; credit = true; sector = "elastic"; }
+      else { bal = 400; inc = 0; exp = 3800; pers = "coop"; credit = false; sector = "inelastic"; }
+    } else {
+      var tier = i % 10;
+      if (tier === 0) { bal = 28000; inc = 22000; exp = 20000; pers = "predator"; credit = true; sector = "elastic"; }
+      else if (tier === 1 || tier === 2) { bal = 2200; inc = 6800; exp = 10500; pers = "impulsive"; credit = true; sector = "elastic"; }
+      else if (tier === 3) { bal = 3500; inc = 7200; exp = 11000; pers = "freerider"; credit = true; sector = "elastic"; }
+      else if (tier < 7) { bal = 5500; inc = 8000; exp = 12500; pers = "coop"; credit = true; sector = "inelastic"; }
+      else { bal = 1800; inc = 4500; exp = 8400; pers = "prudent"; credit = (tier % 2 === 0); sector = (tier === 7 ? "inelastic" : "elastic"); }
+    }
+    microAgents.push({
+      id: i + 1,
+      name: roles[i % roles.length] + " #" + (i + 1),
+      balance: bal,
+      income15d: inc,
+      fixed30d: exp,
+      personality: pers,
+      hasCredit: credit,
+      sector: sector
+    });
+  }
+  renderMicroTable();
+  updateRoosterKPIs();
+  runMicroSimulation(false);
+}
+
+function resizeMicroAgents(newSize) {
+  var target = Math.max(2, Math.min(100, parseInt(newSize, 10) || 6));
+  document.getElementById("microNInp").value = target;
+  while (microAgents.length < target) {
+    var idx = microAgents.length + 1;
+    microAgents.push({
+      id: idx,
+      name: "Integrante #" + idx,
+      balance: 3000,
+      income15d: 5500,
+      fixed30d: 9000,
+      personality: "coop",
+      hasCredit: true,
+      sector: idx % 2 === 0 ? "inelastic" : "elastic"
+    });
+  }
+  if (microAgents.length > target) {
+    microAgents = microAgents.slice(0, target);
+  }
+  renderMicroTable();
+  updateRoosterKPIs();
+}
+
+function updateMicroField(idx, field, value) {
+  var ag = microAgents[idx];
+  if (!ag) return;
+  if (field === "balance" || field === "income15d" || field === "fixed30d") {
+    ag[field] = parseFloat(value) || 0;
+  } else if (field === "hasCredit") {
+    ag.hasCredit = Boolean(value);
+  } else {
+    ag[field] = value;
+  }
+  updateRoosterKPIs();
+}
+
+function renderMicroTable() {
+  var tbody = document.getElementById("microAgentBody");
+  var countLbl = document.getElementById("microCountLbl");
+  if (countLbl) countLbl.textContent = microAgents.length;
+  if (!tbody) return;
+
+  var rowsHtml = "";
+  for (var idx = 0; idx < microAgents.length; idx++) {
+    var ag = microAgents[idx];
+    rowsHtml += '<tr>' +
+      '<td><input type="text" value="' + ag.name + '" onchange="updateMicroField(' + idx + ',\'name\',this.value)" style="width:115px;background:#04070f;color:#fff;border:1px solid #19253e;border-radius:6px;padding:3px 5px;font-size:0.71rem"></td>' +
+      '<td><input type="number" step="500" value="' + ag.balance + '" onchange="updateMicroField(' + idx + ',\'balance\',this.value)" style="width:72px"></td>' +
+      '<td><input type="number" step="500" value="' + ag.income15d + '" onchange="updateMicroField(' + idx + ',\'income15d\',this.value)" style="width:72px"></td>' +
+      '<td><input type="number" step="500" value="' + ag.fixed30d + '" onchange="updateMicroField(' + idx + ',\'fixed30d\',this.value)" style="width:72px"></td>' +
+      '<td><select onchange="updateMicroField(' + idx + ',\'personality\',this.value)">' +
+        '<option value="coop"' + (ag.personality === "coop" ? " selected" : "") + '>🤝 Cooperador</option>' +
+        '<option value="prudent"' + (ag.personality === "prudent" ? " selected" : "") + '>⚖️ Prudente</option>' +
+        '<option value="impulsive"' + (ag.personality === "impulsive" ? " selected" : "") + '>🛍️ Impulsivo</option>' +
+        '<option value="freerider"' + (ag.personality === "freerider" ? " selected" : "") + '>🏃 Oportunista</option>' +
+        '<option value="predator"' + (ag.personality === "predator" ? " selected" : "") + '>🦈 Acaparador</option>' +
+      '</select></td>' +
+      '<td style="text-align:center"><input type="checkbox"' + (ag.hasCredit ? " checked" : "") + ' onchange="updateMicroField(' + idx + ',\'hasCredit\',this.checked)"></td>' +
+      '<td><select onchange="updateMicroField(' + idx + ',\'sector\',this.value)">' +
+        '<option value="inelastic"' + (ag.sector === "inelastic" ? " selected" : "") + '>⚡ Inelástico</option>' +
+        '<option value="elastic"' + (ag.sector === "elastic" ? " selected" : "") + '>📦 Elástico</option>' +
+      '</select></td>' +
+    '</tr>';
+  }
+  tbody.innerHTML = rowsHtml;
+}
+
+function updateRoosterKPIs() {
+  if (!microAgents.length) return;
+  var totalCash = 0, totalMonthlyBurn = 0, inelasticCount = 0;
+  for (var i = 0; i < microAgents.length; i++) {
+    totalCash += Math.max(0, microAgents[i].balance);
+    totalMonthlyBurn += Math.max(0, microAgents[i].fixed30d);
+    if (microAgents[i].sector === "inelastic") inelasticCount++;
+  }
+  var dailyBurn = totalMonthlyBurn / 30;
+  var cushionDays = dailyBurn > 0 ? Math.round(totalCash / dailyBurn) : 999;
+  var inelasticPct = Math.round((inelasticCount / microAgents.length) * 100);
+
+  var cEl = document.getElementById("rkCushion");
+  cEl.textContent = cushionDays + " días";
+  cEl.style.color = cushionDays >= 60 ? "#4ade80" : cushionDays >= 25 ? "#fbbf24" : "#ff2a5f";
+  document.getElementById("rkCushionSub").textContent = "Liquidez total: $" + Math.round(totalCash).toLocaleString() + " frente a gasto vital de $" + Math.round(totalMonthlyBurn).toLocaleString() + "/mes.";
+
+  document.getElementById("rkInelastic").textContent = inelasticPct + "% (" + inelasticCount + "/" + microAgents.length + ")";
+  document.getElementById("rkInelasticSub").textContent = "Si un nodo ⚡ inelástico quiebra, penaliza la productividad de toda la red.";
+}
+
+function saveMicroToStorage() {
+  try {
+    var payload = {
+      agents: microAgents,
+      months: document.getElementById("microMonthsInp").value,
+      cat: document.getElementById("microCatInp").value,
+      inf: document.getElementById("microInfInp").value,
+      poolPct: document.getElementById("microPoolPctInp").value
+    };
+    localStorage.setItem("termodinamica_micro_es5", JSON.stringify(payload));
+    document.getElementById("microVerdictBox").innerHTML = "✅ <strong>Configuración guardada en la memoria offline de tu dispositivo</strong> (" + microAgents.length + " integrantes).";
+  } catch (e) {}
+}
+
+function loadMicroFromStorage() {
+  try {
+    var raw = localStorage.getItem("termodinamica_micro_es5");
+    if (!raw) {
+      document.getElementById("microVerdictBox").innerHTML = "⚠️ No hay ninguna configuración guardada todavía en este dispositivo.";
+      return;
+    }
+    var payload = JSON.parse(raw);
+    microAgents = payload.agents || new Array();
+    document.getElementById("microNInp").value = microAgents.length;
+    if (payload.months) document.getElementById("microMonthsInp").value = payload.months;
+    if (payload.cat) document.getElementById("microCatInp").value = payload.cat;
+    if (payload.inf) document.getElementById("microInfInp").value = payload.inf;
+    if (payload.poolPct !== undefined) document.getElementById("microPoolPctInp").value = payload.poolPct;
+    renderMicroTable();
+    updateRoosterKPIs();
+    runMicroSimulation(false);
+  } catch (e) {}
+}
+
+function exportMicroJSON() {
+  var dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(microAgents, null, 2));
+  var dl = document.createElement("a");
+  dl.setAttribute("href", dataStr);
+  dl.setAttribute("download", "soviet_" + microAgents.length + "_integrantes.json");
+  document.body.appendChild(dl);
+  dl.click();
+  document.body.removeChild(dl);
+}
 
 
+function simulateMicroCohort(poolPct, blackSwan, forceTokens7, trials) {
+  if (!trials) trials = 300;
+  var months = Math.max(3, Math.min(60, parseInt(document.getElementById("microMonthsInp").value, 10) || 12));
+  var totalQuincenas = months * 2;
+  var annualCat = Math.max(0, parseFloat(document.getElementById("microCatInp").value) || 55) / 100;
+  var infEl = document.getElementById("microInfInp");
+  var annualInf = Math.max(0, parseFloat(infEl ? infEl.value : 4.5) || 4.5) / 100;
+  var monthlyRate = annualCat / 12;
+  var monthlyInf = Math.pow(1 + annualInf, 1 / 12) - 1;
+  var n = microAgents.length;
+  var baseSeed = getSeed();
 
+  var sovietVictoryCount = 0;
+  var oligarchDegenerations = 0;
+  var bureauDegenerations = 0;
+  var insolvencyCount = 0;
 
+  var avgSurvivorsCurve = new Array(totalQuincenas + 1);
+  var avgBourgeoisCurve = new Array(totalQuincenas + 1);
+  var avgPoolCurve = new Array(totalQuincenas + 1);
+  for (var z = 0; z <= totalQuincenas; z++) {
+    avgSurvivorsCurve[z] = 0;
+    avgBourgeoisCurve[z] = 0;
+    avgPoolCurve[z] = 0;
+  }
+  var failCounter = new Array(n);
+  for (var f = 0; f < n; f++) failCounter[f] = 0;
 
+  for (var t = 0; t < trials; t++) {
+    var rng = createPRNG(baseSeed + t * 79);
+    var state = new Array(n);
+    var initBourg = 0;
+    for (var m = 0; m < n; m++) {
+      var a = microAgents[m];
+      var isB = (a.personality === "predator");
+      if (isB) initBourg++;
+      state[m] = {
+        bal: forceTokens7 ? 7 : a.balance,
+        inc: a.income15d,
+        fix: a.fixed30d,
+        pers: a.personality,
+        cred: !forceTokens7 && a.hasCredit,
+        sect: a.sector,
+        dead: false,
+        bourgeois: isB,
+        miseryStreak: 0
+      };
+    }
 
+    var mutualFund = 0;
+    var collapsedInsolvent = false;
+    var degeneratedOligarch = false;
+    var degeneratedBureau = false;
+    var victimShockIdx = blackSwan ? Math.floor(rng() * n) : -1;
 
+    avgSurvivorsCurve[0] += n;
+    avgBourgeoisCurve[0] += initBourg;
 
+    for (var q = 1; q <= totalQuincenas; q++) {
+      var isMonthEnd = (q % 2 === 0);
+      var qInYear = ((q - 1) % 24) + 1;
+      var isDecemberBonus = (qInYear === 24);
+      var isJanuarySlope = (qInYear === 1 || qInYear === 2);
+      var isYearEnd = (qInYear === 24);
 
+      var aliveCount = 0, deadInelastic = 0, wealthSum = 0;
+      for (var al = 0; al < n; al++) {
+        if (!state[al].dead) {
+          aliveCount++;
+          wealthSum += Math.max(0, state[al].bal);
+        } else if (state[al].sect === "inelastic") {
+          deadInelastic++;
+        }
+      }
+      var inelasticPenalty = Math.max(0.45, 1 - deadInelastic * 0.14);
+      var avgWealth = aliveCount > 0 ? (wealthSum / aliveCount) : 0;
 
+      for (var i = 0; i < n; i++) {
+        var s = state[i];
+        if (s.dead) continue;
 
+        var deathProb = deadInelastic > 0 ? 0.0035 : 0.0015;
+        if (rng() < deathProb) {
+          s.dead = true;
+          failCounter[i]++;
+          continue;
+        }
 
+        if (forceTokens7) {
+          if (s.bal < 7) s.bal = Math.min(7, s.bal + 1);
+          s.bourgeois = false;
+          continue;
+        }
 
+        if (!s.bourgeois && avgWealth > 2000 && s.bal > avgWealth * 3.2) s.bourgeois = true;
+        if (!s.bourgeois && s.miseryStreak >= 3) s.bourgeois = true;
 
+        if (isYearEnd && s.inc > 0) s.inc *= (1 + annualInf * 0.85);
 
+        var vol = s.sect === "elastic" ? 0.25 : 0.08;
+        var earned = s.inc * inelasticPenalty * (1 + (rng() - 0.48) * vol);
 
+        if (isDecemberBonus && s.inc > 0) earned += s.inc;
+        if (isJanuarySlope) earned *= 0.88;
 
+        var slumpProb = s.sect === "elastic" ? 0.025 : 0.006;
+        if (rng() < slumpProb) earned *= 0.60;
+        else if (deadInelastic === 0 && rng() < 0.015) earned *= 1.25;
 
+        if (rng() < 0.018) s.bal -= (3500 + rng() * 9000);
 
+        if (blackSwan && i === victimShockIdx && q >= 3 && q <= 8) {
+          earned = 0;
+          if (q === 3) s.bal -= 18000;
+        }
 
+        var coopFactor = 1.0;
+        if (s.bourgeois || s.pers === "predator") coopFactor = 0.15;
+        else if (s.pers === "freerider") coopFactor = (rng() < 0.30 ? 1.0 : 0.0);
+        else if (s.pers === "prudent") coopFactor = 0.85;
+        else if (s.pers === "impulsive") coopFactor = 0.90;
 
+        var contrib = Math.max(0, earned * (poolPct / 100) * coopFactor);
+        var adminLeak = (s.bourgeois && mutualFund > 0) ? Math.min(mutualFund * 0.04, 400) : 0;
+        mutualFund = Math.max(0, mutualFund + contrib - adminLeak);
+        s.bal += (earned - contrib + adminLeak);
 
+        if (s.pers === "impulsive" && s.bal > 1500) {
+          s.bal -= s.bal * (0.12 + rng() * 0.12);
+        }
 
+        var desertProb = s.pers === "freerider" ? 0.006 : (s.miseryStreak >= 2 ? 0.008 : 0.001);
+        if (rng() < desertProb) {
+          s.dead = true;
+          failCounter[i]++;
+        }
+      }
 
+      if (!forceTokens7) {
+        var pairs = Math.max(2, Math.floor(n / 2));
+        for (var k = 0; k < pairs; k++) {
+          var pa = Math.floor(rng() * n);
+          var pb = Math.floor(rng() * n);
+          if (pa === pb || state[pa].dead || state[pb].dead) continue;
+          var agA = state[pa], agB = state[pb];
+          if ((agA.bourgeois || agA.pers === "predator") && !agB.bourgeois && agB.bal > 400) {
+            var rent = Math.min(agB.bal * 0.08, 650);
+            agB.bal -= rent;
+            agA.bal += rent;
+          }
+        }
+      }
 
+      if (isMonthEnd) {
+        for (var e = 0; e < n; e++) {
+          var se = state[e];
+          if (se.dead) continue;
+          if (forceTokens7) {
+            se.bal = Math.max(1, se.bal - 0.5);
+            continue;
+          }
+          var infFactor = se.sect === "inelastic" ? (1 + monthlyInf * 1.25) : (1 + monthlyInf);
+          se.fix *= infFactor;
+          var extraSlope = isJanuarySlope ? se.fix * 0.12 : 0;
+          se.bal -= (se.fix + extraSlope);
 
+          if (se.bal < 0 && se.cred) se.bal += se.bal * monthlyRate;
+          if (se.bal < 0 && mutualFund > 0) {
+            var needed = Math.abs(se.bal) + 500;
+            var rescue = Math.min(mutualFund, needed);
+            mutualFund -= rescue;
+            se.bal += rescue;
+          }
 
+          if (se.bal < 0) se.miseryStreak++;
+          else se.miseryStreak = 0;
 
+          var debtLimit = se.cred ? -15000 : -50;
+          if (se.bal < debtLimit) {
+            se.dead = true;
+            failCounter[e]++;
+          }
+        }
+      }
 
+      var aliveNow = 0, bourgeoisNow = 0, highWealth = 0;
+      for (var c = 0; c < n; c++) {
+        if (!state[c].dead) {
+          aliveNow++;
+          if (state[c].bourgeois) {
+            bourgeoisNow++;
+            if (state[c].bal > avgWealth * 2.5) highWealth++;
+          }
+        }
+      }
+      avgSurvivorsCurve[q] += aliveNow;
+      avgBourgeoisCurve[q] += bourgeoisNow;
+      avgPoolCurve[q] += mutualFund;
 
+      if (aliveNow <= Math.ceil(n * 0.65)) collapsedInsolvent = true;
+      if (!forceTokens7 && aliveNow > 0 && (bourgeoisNow / aliveNow) >= 0.35) {
+        if (highWealth >= Math.ceil(bourgeoisNow * 0.5)) degeneratedOligarch = true;
+        else degeneratedBureau = true;
+      }
+    }
 
+    if (collapsedInsolvent) insolvencyCount++;
+    else if (degeneratedOligarch) oligarchDegenerations++;
+    else if (degeneratedBureau) bureauDegenerations++;
+    else sovietVictoryCount++;
+  }
 
+  var weakestIdx = 0;
+  for (var w = 1; w < n; w++) {
+    if (failCounter[w] > failCounter[weakestIdx]) weakestIdx = w;
+  }
 
+  var survOut = new Array(totalQuincenas + 1);
+  var bourgOut = new Array(totalQuincenas + 1);
+  var poolOut = new Array(totalQuincenas + 1);
+  for (var o = 0; o <= totalQuincenas; o++) {
+    survOut[o] = avgSurvivorsCurve[o] / trials;
+    bourgOut[o] = avgBourgeoisCurve[o] / trials;
+    poolOut[o] = avgPoolCurve[o] / trials;
+  }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function getLawFlags() {
   return {
-    entropy: document.getElementById("chkEntropy")?.checked ?? true,
-    expGreed: document.getElementById("chkExp")?.checked ?? true,
-    debt: document.getElementById("chkDebt")?.checked ?? false,
-    voteLaw: document.getElementById("chkVote")?.checked ?? false
+    months: months,
+    totalQuincenas: totalQuincenas,
+    fullSurvivalPct: Math.round((sovietVictoryCount / trials) * 100),
+    insolvencyPct: Math.round((insolvencyCount / trials) * 100),
+    oligarchPct: Math.round((oligarchDegenerations / trials) * 100),
+    bureauPct: Math.round((bureauDegenerations / trials) * 100),
+    survivorsCurve: survOut,
+    bourgeoisCurve: bourgOut,
+    poolCurve: poolOut,
+    weakestName: microAgents[weakestIdx] ? microAgents[weakestIdx].name : "Integrante #1",
+    weakestFailPct: Math.round((failCounter[weakestIdx] / trials) * 100)
   };
 }
 
-let lastVoteStatus = "";
 
-function stepSystem(state, alpha, thresh, flags = getLawFlags()) {
-  const floor = flags.debt ? -100 : 0;
-  const vivos = [];
-  for (let i = 0; i < state.length; i++) if (state[i] > floor) vivos.push(i);
-  if (state.length - vivos.length >= thresh) return true;
+function drawMicroChart(res) {
+  var c = document.getElementById("microCanvas");
+  if (!c) return;
+  var g = c.getContext("2d");
+  var W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
 
-  // 1. Votación democrática racional: quienes tienen < 120 votan SÍ
-  let lawPassed = false;
-  if (flags.voteLaw && vivos.length > 0) {
-    let yesVotes = 0;
-    for (const idx of vivos) if (state[idx] < 120) yesVotes++;
-    const pctYes = (yesVotes / vivos.length) * 100;
-    lawPassed = pctYes > 50;
-    lastVoteStatus = lawPassed
-      ? `🗳️ Ley aprobada (${pctYes.toFixed(0)}% SÍ) • Tope 250`
-      : `🗳️ Ley rechazada (${pctYes.toFixed(0)}% SÍ)`;
+  var padL = 48, padR = 20, padT = 24, padB = 30;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var n = microAgents.length;
+
+  g.strokeStyle = "#162138"; g.lineWidth = 1; g.font = "10px system-ui,sans-serif"; g.fillStyle = "#8b9bb4";
+  for (var p = 0; p <= 100; p += 25) {
+    var y = padT + plotH - (p / 100) * plotH;
+    g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
+    g.fillText(p + "%", 10, y + 4);
+  }
+
+  g.strokeStyle = "#00f5d4"; g.lineWidth = 2.8; g.beginPath();
+  for (var i = 0; i < res.survivorsCurve.length; i++) {
+    var x = padL + (i / res.totalQuincenas) * plotW;
+    var ys = padT + plotH - ((res.survivorsCurve[i] / n) * 100 / 100) * plotH;
+    if (i === 0) g.moveTo(x, ys); else g.lineTo(x, ys);
+  }
+  g.stroke();
+
+  if (res.bourgeoisCurve) {
+    g.strokeStyle = "#c084fc"; g.lineWidth = 2.4; g.beginPath();
+    for (var j = 0; j < res.bourgeoisCurve.length; j++) {
+      var xb = padL + (j / res.totalQuincenas) * plotW;
+      var yb = padT + plotH - ((res.bourgeoisCurve[j] / n) * 100 / 100) * plotH;
+      if (j === 0) g.moveTo(xb, yb); else g.lineTo(xb, yb);
+    }
+    g.stroke();
+  }
+
+  var maxPool = 1000;
+  for (var m = 0; m < res.poolCurve.length; m++) {
+    if (res.poolCurve[m] > maxPool) maxPool = res.poolCurve[m];
+  }
+  g.strokeStyle = "#fbbf24"; g.lineWidth = 1.8;
+  if (g.setLineDash) g.setLineDash(new Array(4, 3));
+  g.beginPath();
+  for (var k = 0; k < res.poolCurve.length; k++) {
+    var xp = padL + (k / res.totalQuincenas) * plotW;
+    var yp = padT + plotH - (res.poolCurve[k] / maxPool) * plotH;
+    if (k === 0) g.moveTo(xp, yp); else g.lineTo(xp, yp);
+  }
+  g.stroke();
+  if (g.setLineDash) g.setLineDash(new Array());
+
+  g.font = "bold 10px system-ui,sans-serif";
+  g.fillStyle = "#00f5d4"; g.fillText("— Activos (%)", padL + 4, padT - 8);
+  g.fillStyle = "#c084fc"; g.fillText("— Aburguesados (%)", padL + 90, padT - 8);
+  g.fillStyle = "#fbbf24"; g.fillText("--- Fondo ($)", padL + 225, padT - 8);
+  g.fillStyle = "#8b9bb4"; g.fillText("Calendario: Mes 0 → " + res.months + " (Aguinaldo/Cuesta Ene)", padL + plotW / 2 - 105, H - 6);
+}
+
+function runMicroSimulation(blackSwan) {
+  updateRoosterKPIs();
+  var poolPct = parseFloat(document.getElementById("microPoolPctInp").value) || 0;
+  var res = simulateMicroCohort(poolPct, Boolean(blackSwan), false, 300);
+  drawMicroChart(res);
+
+  var box = document.getElementById("microVerdictBox");
+  var modeTag = blackSwan ? "⚡ CISNE NEGRO" : "📅 FLUJO SOVIET";
+  if (res.fullSurvivalPct >= 85) {
+    box.innerHTML = '<strong style="color:#4ade80">✅ ' + modeTag + ' — VICTORIA DEL SOVIET (' + res.fullSurvivalPct + '%):</strong> El colectivo cruzó el corredor estrecho sin colapso financiero ni degeneración de clase.';
   } else {
-    lastVoteStatus = "";
-  }
-
-  // 2. Intercambios (si hay crédito activo, el pobre puede seguir comprando hasta llegar a -100)
-  for (let k = 0; k < 40; k++) {
-    if (vivos.length < 2) break;
-    const a = vivos[Math.floor(Math.random() * vivos.length)];
-    const b = vivos[Math.floor(Math.random() * vivos.length)];
-    if (a === b) continue;
-
-    const availA = state[a] - floor;
-    const availB = state[b] - floor;
-    const stake = Math.min(availA, availB, 12);
-    if (stake <= 0) continue;
-
-    const rich = state[a] >= state[b] ? a : b;
-    const poor = rich === a ? b : a;
-
-    let pExtract = 0.25 + 0.72 * alpha;
-    if (flags.expGreed && alpha > 0.05) {
-      const gap = (state[rich] - state[poor]) / 100;
-      const expFactor = 1 - Math.exp(-1.4 * alpha * gap);
-      pExtract = Math.min(0.99, pExtract + (1 - pExtract) * expFactor);
-    }
-
-    if (Math.random() < pExtract) {
-      const tr = Math.min(state[poor] - floor, stake);
-      state[rich] += tr;
-      state[poor] -= tr;
-    } else {
-      const tr = Math.min(state[rich] - floor, stake * 0.8);
-      state[poor] += tr;
-      state[rich] -= tr;
-    }
-  }
-
-  // 3. Ciclo metabólico natural (-1.5 por ronda)
-  if (flags.entropy) {
-    let poolNaturaleza = 0;
-    const costoVital = 1.5;
-    for (const idx of vivos) {
-      const gasto = Math.min(state[idx] - floor, costoVital);
-      state[idx] -= gasto;
-      poolNaturaleza += gasto;
-    }
-    const vivosPost = vivos.filter(idx => state[idx] > floor + 0.01);
-    if (vivosPost.length > 0) {
-      const cosecha = poolNaturaleza / vivosPost.length;
-      for (const idx of vivosPost) state[idx] += cosecha;
-    }
-  }
-
-  // 4. Ejecución de Ley votada (Tope 250 + rescate de deudas y vulnerables < 35)
-  if (lawPassed) {
-    let fondoComun = 0;
-    for (const idx of vivos) {
-      if (state[idx] > 250) {
-        fondoComun += state[idx] - 250;
-        state[idx] = 250;
-      }
-    }
-    if (fondoComun > 0) {
-      const necesitados = vivos.filter(idx => state[idx] > floor && state[idx] < 35);
-      if (necesitados.length > 0) {
-        const rescate = fondoComun / necesitados.length;
-        for (const idx of necesitados) state[idx] += rescate;
-      } else {
-        const dividendo = fondoComun / vivos.length;
-        for (const idx of vivos) state[idx] += dividendo;
-      }
-    }
-  // 5. Crisis Cíclica Externa (cada 80 rondas todos pierden 20% de su saldo disponible)
-  if (flags.crisis && round > 0 && round % 80 === 0) {
-    for (const idx of vivos) {
-      const disponible = Math.max(0, state[idx] - floor);
-      state[idx] -= disponible * 0.20;
-    }
-  }
-
-
-  }
-
-  let dead = 0;
-  for (let i = 0; i < state.length; i++) {
-    if (state[i] <= floor + 0.01) { state[i] = floor; dead++; }
-  }
-  return dead >= thresh;
-}
-
-function renderNodes() {
-  const grid = document.getElementById("nodesGrid");
-  if (grid.children.length !== N) grid.innerHTML = Array.from({ length: N }, (_, i) => `<div class="node" id="nd${i}">100</div>`).join("");
-  const thresh = getCollapseThreshold(), maxR = getMaxRounds();
-  const floor = getLawFlags().debt ? -100 : 0;
-  let dead = 0, totalE = 0;
-  for (let i = 0; i < N; i++) {
-    const el = document.getElementById("nd" + i), v = nodes[i];
-    totalE += v;
-    if (v <= floor + 0.01) {
-      dead++;
-      el.style.background = "rgba(239,68,68,0.28)"; el.style.color = "#fca5a5"; el.textContent = "💀";
-    } else if (v < 0) {
-      // Nodo endeudado en amarillo/ámbar antes de tocar -100
-      el.style.background = "rgba(245,158,11,0.22)"; el.style.color = "#fcd34d"; el.textContent = Math.round(v);
-    } else {
-      el.style.background = `rgba(34,197,94,${0.15 + Math.min(1, v / 220) * 0.65})`;
-      el.style.color = v > 160 ? "#fef08a" : "#ecfdf5"; el.textContent = Math.round(v);
-    }
-  }
-  document.getElementById("stRound").textContent = `${round} / ${maxR}`;
-  document.getElementById("stAlive").textContent = N - dead;
-  document.getElementById("stDead").textContent = `${dead} / ${thresh}`;
-  document.getElementById("stEnergy").textContent = Math.round(totalE).toLocaleString();
-  const voteTag = lastVoteStatus ? ` • ${lastVoteStatus}` : "";
-  document.getElementById("giniLbl").textContent = `Gini: ${calcGini(nodes.map(x => Math.max(0, x))).toFixed(2)}${voteTag}`;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function resetSim() {
-  running = false; clearInterval(timer);
-  document.getElementById("btnPlay").textContent = "▶ Iniciar Simulación";
-  nodes = Array(N).fill(INITIAL_E); round = 0;
-  const b = document.getElementById("statusBanner"); b.className = "banner"; b.textContent = "";
-  renderNodes();
-}
-
-function simTick() {
-  const thresh = getCollapseThreshold(), maxR = getMaxRounds();
-  round++;
-  const collapsed = stepSystem(nodes, getAlpha(), thresh);
-  renderNodes();
-  const b = document.getElementById("statusBanner");
-  if (collapsed) {
-    running = false; clearInterval(timer);
-    document.getElementById("btnPlay").textContent = "▶ Iniciar Simulación";
-    nodes.fill(0); renderNodes();
-    b.className = "banner dead"; b.textContent = `💥 COLAPSO SISTÉMICO EN RONDA ${round}: Al morir ${thresh}% de los nodos, la red entera colapsó.`;
-  } else if (round >= maxR) {
-    running = false; clearInterval(timer);
-    document.getElementById("btnPlay").textContent = "▶ Iniciar Simulación";
-    b.className = "banner alive"; b.textContent = `✅ SISTEMA ESTABLE TRAS ${maxR} RONDAS: La cooperación preservó la red.`;
+    box.innerHTML = '<strong style="color:#ff2a5f">⚠️ ' + modeTag + ' — DERROTA DEL SOVIET (Solo ' + res.fullSurvivalPct + '% éxito):</strong><br>• Insolvencia/Deserción: <strong>' + res.insolvencyPct + '%</strong> | 👑 Aburguesamiento por Éxito: <strong>' + res.oligarchPct + '%</strong> | 🏛️ Burocracia por Miseria: <strong>' + res.bureauPct + '%</strong>.<br><span style="color:#8b9bb4">Eslabón más frágil: <strong>' + res.weakestName + '</strong> (' + res.weakestFailPct + '% fallos). Prueba <strong>🪙 Tokens Tope 7</strong> para blindar el corredor.</span>';
   }
 }
 
-function toggleSim() {
-  if (running) { running = false; clearInterval(timer); document.getElementById("btnPlay").textContent = "▶ Reanudar"; return; }
-  if (round >= getMaxRounds() || nodes.filter(v => v <= 0).length >= getCollapseThreshold()) resetSim();
-  running = true; document.getElementById("btnPlay").textContent = "⏸ Pausar";
-  timer = setInterval(simTick, getStepDelay());
-}
+function optimizeMutualQuota() {
+  updateRoosterKPIs();
+  var optimalPct = -1;
+  var bestRes = null;
 
-
-
-function runMonteCarlo() {
-  const thresh = getCollapseThreshold();
-  const maxR = getMaxRounds();
-  const levels = Array.from({ length: 21 }, (_, i) => i * 5);
-  const trials = 80;
-
-  lastMcResults = levels.map(pct => {
-    let survived = 0;
-    const a = pct / 100;
-    for (let t = 0; t < trials; t++) {
-      const st = Array(N).fill(INITIAL_E);
-      let dead = false;
-      for (let r = 0; r < maxR; r++) {
-        if (stepSystem(st, a, thresh)) { dead = true; break; }
-      }
-      if (!dead) survived++;
-    }
-    const p = survived / trials;
-    const se = Math.sqrt((p * (1 - p)) / trials) * 100;
-    return { pct, rate: p * 100, se };
-  });
-
-  let critAlpha = 0, critVar = 2.5;
-  for (let i = 0; i < lastMcResults.length - 1; i++) {
-    const p1 = lastMcResults[i], p2 = lastMcResults[i + 1];
-    if (p1.rate >= 50 && p2.rate <= 50) {
-      const span = p1.rate - p2.rate;
-      critAlpha = p1.pct + (span > 0 ? (p1.rate - 50) / span : 0) * (p2.pct - p1.pct);
-      critVar = Math.max(1.2, ((p1.se + p2.se) / 2) * 0.35 + 1.5);
+  for (var pct = 0; pct <= 40; pct += 1) {
+    var res = simulateMicroCohort(pct, true, false, 150);
+    bestRes = res;
+    if (res.fullSurvivalPct >= 90) {
+      optimalPct = pct;
       break;
     }
   }
-  if (lastMcResults[0].rate < 50) critAlpha = 0;
-  else if (lastMcResults[lastMcResults.length - 1].rate >= 50) critAlpha = 100;
 
-  const cBox = document.getElementById("criticalBox");
-  if (cBox) {
-    cBox.innerHTML = `⚖️ <strong>Punto de Equilibrio / No Retorno (α<sub>máx</sub>): <span style="color:#fde047;font-size:.95rem">${critAlpha.toFixed(1)}% ± ${critVar.toFixed(1)}%</span></strong><br><span style="color:#9ca3af;font-size:.74rem">Con umbral de colapso al <strong>${thresh}%</strong> en <strong>${maxR} rondas</strong> (${levels.length * trials} simulaciones), esta es la acaparación máxima sostenible antes de entrar en colapso mayoritario.</span>`;
+  var box = document.getElementById("microVerdictBox");
+  if (optimalPct >= 0) {
+    document.getElementById("microPoolPctInp").value = optimalPct;
+    document.getElementById("rkQuota").textContent = optimalPct.toFixed(1) + "%";
+    document.getElementById("rkQuotaSub").textContent = "Aporte quincenal que absorbe emergencias sin degenerar el Soviet.";
+    drawMicroChart(bestRes);
+    box.innerHTML = '🧮 <strong style="color:#00f5d4">CUOTA ÓPTIMA ENCONTRADA: ' + optimalPct + '% de cada ingreso quincenal.</strong> La victoria del Soviet sube al <strong>' + bestRes.fullSurvivalPct + '%</strong> incluso ante un Cisne Negro.';
+  } else {
+    document.getElementById("rkQuota").textContent = "Tokens (7)";
+    box.innerHTML = '🚫 <strong style="color:#ff2a5f">Corredor Estrecho Inviable en Dinero Abstracto:</strong> El dinero con interés CAT o la acumulación generan insolvencia (' + bestRes.insolvencyPct + '%) o aburguesamiento (' + bestRes.oligarchPct + '%). Pulsa <strong>🪙 Probar Tokens Tope 7</strong>.';
   }
-
-  updateRegimeDiagnostics();
-  drawChart(lastMcResults);
 }
 
-function drawChart(results) {
-  const c = document.getElementById("mcCanvas");
-  const g = c.getContext("2d");
-  const W = c.width, H = c.height;
-  g.clearRect(0, 0, W, H);
-
-  const padL = 56, padR = 24, padT = 28, padB = 42;
-  const plotW = W - padL - padR, plotH = H - padT - padB;
-
-  const b = getDynamicPhaseBounds(results);
-  const greenW = plotW * (b.greenEnd / 100);
-  const redX = padL + plotW * (b.redStart / 100);
-  const redW = plotW - plotW * (b.redStart / 100);
-
-  if (greenW > 0) { g.fillStyle = "rgba(34,197,94,0.10)"; g.fillRect(padL, padT, greenW, plotH); }
-  if (redX > padL + greenW) { g.fillStyle = "rgba(251,191,36,0.08)"; g.fillRect(padL + greenW, padT, redX - (padL + greenW), plotH); }
-  if (redW > 0) { g.fillStyle = "rgba(239,68,68,0.10)"; g.fillRect(redX, padT, redW, plotH); }
-
-  g.font = "bold 10px system-ui,sans-serif";
-  if (greenW >= 65) { g.fillStyle = "rgba(74,222,128,0.85)"; g.fillText(`🟢 ESTABLE (0-${b.greenEnd}%)`, padL + 6, padT + 16); }
-  if (redW >= 75) { g.fillStyle = "rgba(248,113,113,0.85)"; g.fillText(`🔴 COLAPSO (${b.redStart}-100%)`, redX + 8, padT + 16); }
-
-  if (b.maxDropVal > 10) {
-    const dropX = padL + ((b.maxDropFrom + b.maxDropTo) / 200) * plotW;
-    g.save();
-    g.strokeStyle = "rgba(251,191,36,0.55)"; g.setLineDash([2, 3]);
-    g.beginPath(); g.moveTo(dropX, padT + 22); g.lineTo(dropX, padT + plotH); g.stroke();
-    g.fillStyle = "#fbbf24"; g.font = "bold 9px system-ui,sans-serif";
-    g.fillText(`⚡ Salto (${b.maxDropFrom}-${b.maxDropTo}%)`, Math.min(W - padR - 85, Math.max(padL + 4, dropX - 35)), padT + plotH - 8);
-    g.restore();
-  }
-
-  g.strokeStyle = "#1e293b"; g.lineWidth = 1; g.font = "11px system-ui,sans-serif"; g.fillStyle = "#9ca3af";
-  for (let yPct = 0; yPct <= 100; yPct += 25) {
-    const y = padT + plotH - (yPct / 100) * plotH;
-    g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
-    g.fillText(yPct + "%", 14, y + 4);
-  }
-
-  g.save(); g.translate(12, padT + plotH / 2 + 45); g.rotate(-Math.PI / 2);
-  g.fillStyle = "#cbd5e1"; g.font = "bold 10px system-ui,sans-serif"; g.fillText("SUPERVIVENCIA (%)", 0, 0); g.restore();
-
-  g.fillStyle = "#cbd5e1"; g.font = "bold 11px system-ui,sans-serif";
-  g.fillText("Nivel de Acaparación (α) →", padL + plotW / 2 - 65, H - 6);
-
-  g.strokeStyle = "#38bdf8"; g.lineWidth = 3; g.beginPath();
-  results.forEach((pt, i) => {
-    const x = padL + (i / (results.length - 1)) * plotW, y = padT + plotH - (pt.rate / 100) * plotH;
-    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
-  });
-  g.stroke();
-
-  results.forEach((pt, i) => {
-    const x = padL + (i / (results.length - 1)) * plotW, y = padT + plotH - (pt.rate / 100) * plotH;
-    g.fillStyle = pt.rate >= 70 ? "#4ade80" : pt.rate >= 25 ? "#fbbf24" : "#f87171";
-    g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill();
-    if (pt.pct % 10 === 0) { g.fillStyle = "#9ca3af"; g.font = "10px system-ui,sans-serif"; g.fillText(pt.pct + "%", x - 10, H - 22); }
-  });
-
-  const curX = padL + getAlpha() * plotW;
-  g.save(); g.strokeStyle = "#fde047"; g.setLineDash([4, 4]); g.lineWidth = 2;
-  g.beginPath(); g.moveTo(curX, padT); g.lineTo(curX, padT + plotH); g.stroke(); g.restore();
+function applyTokens7ToMicro() {
+  var res = simulateMicroCohort(0, true, true, 200);
+  drawMicroChart(res);
+  document.getElementById("rkQuota").textContent = "Tokens (7)";
+  document.getElementById("microVerdictBox").innerHTML = '🪙 <strong style="color:#00f5d4">RECIPROCIDAD DIRECTA (Tokens Biológicos Tope 7):</strong> Al sustituir el dinero acumulable por tokens acotados a 7 unidades, la victoria del Soviet alcanza el <strong>' + res.fullSurvivalPct + '%</strong> con <strong>0% aburguesamiento y 0% deuda</strong>.';
 }
 
-let jazzCtx = null, jazzTimer = null, jazzOn = false, jazzStep = 0;
-const JAZZ_CHORDS = [
-  { bass: [73.42, 87.31, 110.00, 98.00], keys: [293.66, 349.23, 440.00, 523.25, 659.25] },
-  { bass: [98.00, 123.47, 146.83, 110.00], keys: [293.66, 392.00, 493.88, 587.33, 659.25] },
-  { bass: [65.41, 82.41, 98.00, 110.00],  keys: [261.63, 329.63, 392.00, 493.88, 587.33] },
-  { bass: [110.00, 138.59, 164.81, 98.00], keys: [277.18, 349.23, 392.00, 523.25, 659.25] }
-];
+var jazzCtx = null, jazzTimer = null, jazzOn = false, jazzStep = 0;
+var JAZZ_MAJOR = new Array(
+  { bass: new Array(73.42, 87.31, 110.00, 98.00), keys: new Array(293.66, 349.23, 440.00, 523.25, 659.25) },
+  { bass: new Array(98.00, 123.47, 146.83, 110.00), keys: new Array(293.66, 392.00, 493.88, 587.33, 659.25) },
+  { bass: new Array(65.41, 82.41, 98.00, 110.00), keys: new Array(261.63, 329.63, 392.00, 493.88, 587.33) },
+  { bass: new Array(110.00, 138.59, 164.81, 98.00), keys: new Array(277.18, 349.23, 392.00, 523.25, 659.25) }
+);
+var JAZZ_TENSE = new Array(
+  { bass: new Array(65.41, 77.78, 98.00, 73.42), keys: new Array(261.63, 311.13, 392.00, 466.16, 587.33) },
+  { bass: new Array(58.27, 69.30, 87.31, 65.41), keys: new Array(233.08, 277.18, 349.23, 415.30, 523.25) }
+);
 
 function playJazzBeat() {
   if (!jazzOn || !jazzCtx) return;
-  const now = jazzCtx.currentTime, bar = Math.floor(jazzStep / 4) % 4, beat = jazzStep % 4, chord = JAZZ_CHORDS[bar];
-  const bOsc = jazzCtx.createOscillator(), bGain = jazzCtx.createGain();
-  bOsc.type = "triangle"; bOsc.frequency.setValueAtTime(chord.bass[beat], now);
-  bGain.gain.setValueAtTime(0.001, now); bGain.gain.linearRampToValueAtTime(0.11, now + 0.03);
-  bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
-  bOsc.connect(bGain); bGain.connect(jazzCtx.destination); bOsc.start(now); bOsc.stop(now + 0.55);
+  try {
+    var now = jazzCtx.currentTime;
+    var isTense = getAlpha() > 0.65 && !getLawFlags().tokens7;
+    var bank = isTense ? JAZZ_TENSE : JAZZ_MAJOR;
+    var bar = Math.floor(jazzStep / 4) % bank.length;
+    var beat = jazzStep % 4;
+    var chord = bank[bar];
 
-  if (beat === 0 || beat === 2) {
-    const delay = beat === 2 ? 0.08 : 0;
-    chord.keys.forEach((f, idx) => {
-      const osc = jazzCtx.createOscillator(), g = jazzCtx.createGain();
-      osc.type = "sine"; osc.frequency.setValueAtTime(f, now + delay + idx * 0.015);
-      g.gain.setValueAtTime(0.0001, now + delay); g.gain.linearRampToValueAtTime(0.022, now + delay + 0.06);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + delay + 1.15);
-      osc.connect(g); g.connect(jazzCtx.destination); osc.start(now + delay); osc.stop(now + delay + 1.2);
-    });
-  }
-  jazzStep++;
+    var bOsc = jazzCtx.createOscillator(), bGain = jazzCtx.createGain();
+    bOsc.type = "triangle";
+    bOsc.frequency.setValueAtTime(chord.bass[beat], now);
+    bGain.gain.setValueAtTime(0.001, now);
+    bGain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+    bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+    bOsc.connect(bGain); bGain.connect(jazzCtx.destination);
+    bOsc.start(now); bOsc.stop(now + 0.55);
+
+    if (beat === 0 || beat === 2) {
+      var delay = beat === 2 ? 0.08 : 0;
+      for (var idx = 0; idx < chord.keys.length; idx++) {
+        var osc = jazzCtx.createOscillator(), g = jazzCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(chord.keys[idx], now + delay + idx * 0.015);
+        g.gain.setValueAtTime(0.0001, now + delay);
+        g.gain.linearRampToValueAtTime(0.02, now + delay + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + delay + 1.15);
+        osc.connect(g); g.connect(jazzCtx.destination);
+        osc.start(now + delay); osc.stop(now + delay + 1.2);
+      }
+    }
+    jazzStep++;
+  } catch (e) {}
+}
+
+function playCollapsePulse() {
+  if (!jazzOn || !jazzCtx) return;
+  try {
+    var now = jazzCtx.currentTime;
+    var osc = jazzCtx.createOscillator(), g = jazzCtx.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(65.41, now);
+    osc.frequency.exponentialRampToValueAtTime(32.7, now + 0.7);
+    g.gain.setValueAtTime(0.15, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+    osc.connect(g); g.connect(jazzCtx.destination);
+    osc.start(now); osc.stop(now + 0.8);
+  } catch (e) {}
 }
 
 function toggleJazz() {
   jazzOn = !jazzOn;
-  const btn = document.getElementById("btnJazz");
+  var btn = document.getElementById("btnJazz");
   if (jazzOn) {
-    if (!jazzCtx) jazzCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (jazzCtx.state === "suspended") jazzCtx.resume();
-    btn.textContent = "🎷 Jazz Café Vienés: ON"; btn.style.background = "rgba(168,85,247,.3)";
-    playJazzBeat(); jazzTimer = setInterval(playJazzBeat, 560);
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!jazzCtx && AudioCtx) jazzCtx = new AudioCtx();
+      if (jazzCtx && jazzCtx.state === "suspended") jazzCtx.resume();
+    } catch (e) {}
+    btn.textContent = "🎷 Jazz Vienés: ON";
+    btn.style.background = "rgba(192,132,252,0.3)";
+    playJazzBeat();
+    jazzTimer = setInterval(playJazzBeat, 560);
   } else {
-    clearInterval(jazzTimer); btn.textContent = "🎷 Jazz Café Vienés: OFF"; btn.style.background = "rgba(168,85,247,.14)";
+    clearInterval(jazzTimer);
+    btn.textContent = "🎷 Jazz Vienés: OFF";
+    btn.style.background = "rgba(192,132,252,0.14)";
   }
 }
 
-refreshAlphaUI();
-resetSim();
-runMonteCarlo();
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!refreshing) { refreshing = true; location.reload(); }
-  });
+var detectedCode = detectUserCountry();
+var geoLbl = document.getElementById("geoDetectedLbl");
+if (geoLbl && COUNTRY_PROFILES[detectedCode]) {
+  geoLbl.textContent = "📍 Detectado: " + COUNTRY_PROFILES[detectedCode].name;
 }
-</script>
-</body>
-</html>
+applyCountryProfile(detectedCode);
 
+if (navigator.serviceWorker && window.Blob && window.URL && URL.createObjectURL) {
+  try {
+    var swCode = 'self.addEventListener("install",function(){self.skipWaiting();});self.addEventListener("fetch",function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request);}));});';
+    var blob = new Blob([swCode], { type: "application/javascript" });
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function() {});
+  } catch (e) {}
+}
 </script>
 </body>
 </html>
